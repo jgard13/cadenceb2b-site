@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CadenceB2B — Automated B2B Recurring Orders for Shopify</title>
+  <meta name="description" content="Automate B2B recurring orders on Shopify using native Companies, Catalogs, and Net Terms — with Automatic Overdue Invoice Hold so you never ship to overdue accounts.">
+  <link rel="canonical" href="https://cadenceb2b.app/">
+  <meta property="og:title" content="CadenceB2B — Automated B2B Recurring Orders for Shopify">
+  <meta property="og:description" content="Native Shopify B2B recurring orders with Companies, Catalogs, Net Terms, and Automatic Overdue Invoice Hold.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://cadenceb2b.app/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Cpath d='M9 11h14M9 16h10M9 21h14' stroke='%23ffffff' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='22' cy='16' r='2' fill='%2399f6e4'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-subtle: #f6f6f7;
+      --text: #111827;
+      --text-muted: #4b5563;
+      --text-light: #6b7280;
+      --accent: #0f766e;
+      --accent-hover: #115e59;
+      --accent-soft: #f0fdfa;
+      --accent-border: #99f6e4;
+      --border: #e5e7eb;
+      --radius: 10px;
+      --max-w: 1080px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background-color: var(--bg);
+      line-height: 1.6;
+      font-size: 16px;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 68px;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding: 12px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand:hover {
+      color: var(--text);
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a[aria-current="page"] {
+      color: var(--text);
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 16px;
+      border-radius: 7px;
+      background-color: var(--accent);
+      color: #ffffff !important;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: background-color 0.15s ease;
+    }
+
+    .nav-cta:hover {
+      background-color: var(--accent-hover);
+      color: #ffffff !important;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background-color: var(--bg);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-subtle);
+      color: var(--text);
+      border-color: #d1d5db;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 76px 0 68px;
+      background: linear-gradient(180deg, #ffffff 0%, var(--bg-subtle) 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background-color: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      margin: 0 0 20px;
+      font-size: clamp(2rem, 3.6vw, 2.85rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      color: var(--text);
+    }
+
+    .hero-subtitle {
+      margin: 0 0 30px;
+      font-size: 1.09375rem;
+      line-height: 1.65;
+      color: var(--text-muted);
+      max-width: 580px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.875rem;
+      color: var(--text-light);
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Product Preview Card */
+    .preview-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(17, 24, 39, 0.05);
+      overflow: hidden;
+    }
+
+    .preview-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      background-color: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .preview-body {
+      padding: 16px 18px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .schedule-row {
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #ffffff;
+    }
+
+    .schedule-row.is-hold {
+      background: #fffbeb;
+      border-color: #fde68a;
+    }
+
+    .schedule-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .schedule-name {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--text);
+    }
+
+    .schedule-meta {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .pill-active {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+    }
+
+    .pill-hold {
+      background-color: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+    }
+
+    .preview-footer {
+      padding: 12px 18px;
+      border-top: 1px solid var(--border);
+      background-color: var(--bg-subtle);
+      font-size: 0.78rem;
+      color: var(--text-light);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Sections */
+    .section {
+      padding: 76px 0;
+    }
+
+    .section-subtle {
+      background-color: var(--bg-subtle);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header {
+      max-width: 660px;
+      margin-bottom: 44px;
+    }
+
+    .section-kicker {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin: 0 0 8px;
+    }
+
+    .section-header h2 {
+      margin: 0 0 12px;
+      font-size: clamp(1.55rem, 2.6vw, 2.05rem);
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+
+    .section-header p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 1.02rem;
+    }
+
+    /* Benefits */
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+
+    .icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 9px;
+      background-color: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 1.125rem;
+      line-height: 1.35;
+      letter-spacing: -0.015em;
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--text-muted);
+    }
+
+    /* Workflow Strip */
+    .workflow-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .workflow-step {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background-color: var(--accent);
+      color: #ffffff;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .workflow-step h3 {
+      margin: 0 0 6px;
+      font-size: 0.98rem;
+    }
+
+    .workflow-step p {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    /* Pricing */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .plan-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .plan-card.featured {
+      border: 2px solid var(--accent);
+      box-shadow: 0 12px 28px rgba(15, 118, 110, 0.08);
+      position: relative;
+    }
+
+    .plan-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .plan-name {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .plan-badge {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 600;
+      border: 1px solid var(--accent-border);
+    }
+
+    .plan-price {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+      margin: 6px 0 8px;
+    }
+
+    .plan-price .amount {
+      font-size: 2.4rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+
+    .plan-price .period {
+      font-size: 0.95rem;
+      color: var(--text-light);
+      font-weight: 500;
+    }
+
+    .plan-limit {
+      margin: 0 0 22px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--accent);
+    }
+
+    .plan-features {
+      list-style: none;
+      margin: 0 0 28px;
+      padding: 0;
+      display: grid;
+      gap: 11px;
+      flex-grow: 1;
+    }
+
+    .plan-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 0.9125rem;
+      color: var(--text-muted);
+    }
+
+    .check {
+      color: var(--accent);
+      font-weight: 700;
+      flex-shrink: 0;
+      line-height: 1.45;
+    }
+
+    .plan-card .btn {
+      width: 100%;
+    }
+
+    .pricing-note {
+      margin-top: 24px;
+      font-size: 0.875rem;
+      color: var(--text-light);
+    }
+
+    /* Bottom CTA */
+    .cta-banner {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 40px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .cta-banner h2 {
+      margin: 0 0 8px;
+      font-size: 1.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .cta-banner p {
+      margin: 0;
+      color: var(--text-muted);
+      max-width: 560px;
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--bg-subtle);
+      border-top: 1px solid var(--border);
+      padding: 48px 0 36px;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 36px;
+      flex-wrap: wrap;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .footer-brand p {
+      margin: 10px 0 0;
+      max-width: 340px;
+      color: var(--text-light);
+    }
+
+    .footer-nav {
+      display: flex;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+
+    .footer-col h4 {
+      margin: 0 0 12px;
+      font-size: 0.8125rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text);
+    }
+
+    .footer-col ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+    }
+
+    .footer-col a {
+      color: var(--text-muted);
+    }
+
+    .footer-col a:hover {
+      color: var(--accent);
+    }
+
+    .footer-bottom {
+      padding-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      color: var(--text-light);
+      font-size: 0.8125rem;
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .benefits-grid,
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .workflow-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 48px 0 44px;
+      }
+
+      .section {
+        padding: 52px 0;
+      }
+
+      .workflow-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        gap: 16px;
+      }
+
+      .cta-banner {
+        padding: 28px 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="#0f766e"/>
+          <path d="M9 11h14M9 16h10M9 21h14" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="22" cy="16" r="2.2" fill="#99f6e4"/>
+        </svg>
+        <span>CadenceB2B</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/#features">Features</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/support">Support</a>
+        <a href="/privacy">Privacy</a>
+        <a class="nav-cta" href="/support">Quick-Start Guide</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Built for Shopify B2B</div>
+          <h1>Automate B2B Recurring Orders on Shopify — Without Shipping to Overdue Accounts.</h1>
+          <p class="hero-subtitle">
+            Schedule native recurring wholesale orders directly against Shopify B2B Companies, Catalogs, and Net Terms. CadenceB2B automatically checks for unpaid overdue invoices before each run and places delinquent accounts on Overdue Hold before fulfillment starts.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#pricing">View Pricing</a>
+            <a class="btn btn-secondary" href="/support">How It Works</a>
+          </div>
+          <div class="hero-meta">
+            <span>Native Shopify B2B APIs</span>
+            <span>&middot;</span>
+            <span>Automatic Overdue Hold</span>
+            <span>&middot;</span>
+            <span>Billed via Shopify</span>
+          </div>
+        </div>
+
+        <aside class="preview-card" aria-label="Example recurring order schedule status">
+          <div class="preview-header">
+            <span>Recurring Schedule Queue</span>
+            <span>Overdue Guard: ON</span>
+          </div>
+          <div class="preview-body">
+            <div class="schedule-row">
+              <div class="schedule-top">
+                <span class="schedule-name">Midwest Supply Co. &mdash; Warehouse A</span>
+                <span class="pill pill-active">Order Created</span>
+              </div>
+              <div class="schedule-meta">Monthly &middot; Catalog: Tier 1 Wholesale &middot; Net 30 &middot; No overdue balance</div>
+            </div>
+            <div class="schedule-row is-hold">
+              <div class="schedule-top">
+                <span class="schedule-name">Harborline Distributors &mdash; East</span>
+                <span class="pill pill-hold">Overdue Hold</span>
+              </div>
+              <div class="schedule-meta">Bi-weekly &middot; Invoice #4108 past due (Net 15) &middot; Alert sent to ops</div>
+            </div>
+            <div class="schedule-row">
+              <div class="schedule-top">
+                <span class="schedule-name">Northgate Retail Group &mdash; HQ</span>
+                <span class="pill pill-active">Scheduled</span>
+              </div>
+              <div class="schedule-meta">Weekly &middot; Draft Invoice &middot; Next run: Monday 08:00 UTC</div>
+            </div>
+          </div>
+          <div class="preview-footer">
+            <span>Full Audit Log Recorded</span>
+            <span>Shopify B2B Sync</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Core Capabilities</p>
+          <h2>Designed for wholesale operations that cannot afford billing leakage</h2>
+          <p>Eliminate manual re-order spreadsheets and protect cash flow with recurring automation built around Shopify's native B2B data model.</p>
+        </div>
+
+        <div class="benefits-grid">
+          <article class="card">
+            <div class="icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="16" rx="2"/>
+                <path d="M7 9h10M7 13h6M7 17h4"/>
+              </svg>
+            </div>
+            <h3>Native Shopify B2B Catalogs &amp; Net Terms</h3>
+            <p>Generate recurring Draft Invoices or Completed Orders tied directly to Shopify Companies and Company Locations. Contract catalog pricing, quantity rules, and Net 15/30/60 payment terms apply automatically with no duplicate price lists.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="M9 12l2 2 4-4"/>
+              </svg>
+            </div>
+            <h3>Automatic Overdue Invoice Hold</h3>
+            <p>Before every scheduled execution, CadenceB2B verifies whether the Company Location has unpaid overdue invoices. If an account is past due, the run is automatically paused so your warehouse never ships inventory to delinquent buyers.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16v12H4z"/>
+                <path d="M22 6l-10 7L2 6"/>
+                <path d="M4 20h16"/>
+              </svg>
+            </div>
+            <h3>Automated Email Alerts &amp; Full Audit Log</h3>
+            <p>Receive immediate transactional email notifications whenever an order is created, placed on Overdue Hold, or requires attention. Every check, hold decision, and order reference is preserved in a timestamped audit log.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-subtle">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Workflow</p>
+          <h2>From setup to protected recurring revenue in minutes</h2>
+          <p>No theme edits or checkout hacks. CadenceB2B runs cleanly alongside your existing Shopify B2B configuration.</p>
+        </div>
+
+        <div class="workflow-grid">
+          <div class="workflow-step">
+            <div class="step-num">1</div>
+            <h3>Connect Shopify B2B</h3>
+            <p>Install CadenceB2B in your Shopify Admin with least-privilege B2B and order permissions.</p>
+          </div>
+          <div class="workflow-step">
+            <div class="step-num">2</div>
+            <h3>Choose Location &amp; Items</h3>
+            <p>Pick a Company Location and line items. Assigned B2B Catalog pricing loads natively.</p>
+          </div>
+          <div class="workflow-step">
+            <div class="step-num">3</div>
+            <h3>Set Cadence &amp; Net Terms</h3>
+            <p>Select recurring interval and output mode: Draft Invoice or Completed Order with Net Terms.</p>
+          </div>
+          <div class="workflow-step">
+            <div class="step-num">4</div>
+            <h3>Enable Overdue Hold</h3>
+            <p>Turn on automatic overdue invoice checks and email notifications for full visibility.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Pricing</p>
+          <h2>Simple, predictable plans based on active schedules</h2>
+          <p>Every plan includes native Shopify B2B Catalogs, Net Terms, Automatic Overdue Invoice Hold, email alerts, and the full audit log.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="plan-card">
+            <div class="plan-header">
+              <h3 class="plan-name">Free</h3>
+            </div>
+            <div class="plan-price">
+              <span class="amount">$0</span>
+              <span class="period">/mo</span>
+            </div>
+            <p class="plan-limit">1 active schedule</p>
+            <ul class="plan-features">
+              <li><span class="check" aria-hidden="true">&#10003;</span><span>Native Shopify B2B Catalogs &amp; Net Terms</span></li>
+              <li><span class="check" aria-hidden="true">&#10003;</span><span>Automatic Overdue Invoice Hold</span></li>
+              <li><span class="check" aria-hidden="true">&#10003;</span><span>Draft Invoice or Completed Order mode</span></li>
+              <li><span class="check" aria-hidden="true">&#10003;</span><span>Email alerts &amp; full audit log</span></li>
+            </ul>
+            <a class="btn btn-secondary" href="/support">Get Started Free</a>
+          </div>
+
+          <div class="plan-card featured">
+            <div class="plan-header">
+              <h3 class="plan-name">Growth</h3>
+              <span class="plan-badge">Most Popular</span>
+            </div>
+            <div class="plan-price">
+              <span class="amount">$39</span>
+              <span class="period">/mo</span>
+            </div>
+            <p class="plan-limit">Up to 30 active schedules</p>
+            <ul class="plan-features">
+              <li><span class="check" aria-hidden="true">&#10003;</span><span>Native Shopify B2B Catalogs &amp; Net Terms</span></li>
+              <li><span class="check" aria-hidden="true">&#10003;</span><span>Automatic Overdue Invoice Hold</span></li>
+              <li><span class="check" aria-hidden="true">&#10003;</span><span>Draft Invoice or Completed Order mode</span></li>
+              <li><span class="check" aria-hidden="true">&#10003;</span><span>Email alerts &amp; full audit log</span></li>
+            </ul>
+            <a class="btn btn-primary" href="/support">Start on Growth</a>
+          </div>
+
+          <div class="plan-card">
+            <div class="plan-header">
+              <h3 class="plan-name">Scale</h3>
+            </div>
+            <div class="plan-price">
+              <span class="amount">$89</span>
+              <span class="period">/mo</span>
+            </div>
+            <p class="plan-limit">Unlimited active schedules</p>
+            <ul class="plan-features">
+              <li><span class="check" aria-hidden="true">&#10003;</span><span>Native Shopify B2B Catalogs &amp; Net Terms</span></li>
+              <li><span class="check" aria-hidden="true">&#10003;</span><span>Automatic Overdue Invoice Hold</span></li>
+              <li><span class="check" aria-hidden="true">&#10003;</span><span>Draft Invoice or Completed Order mode</span></li>
+              <li><span class="check" aria-hidden="true">&#10003;</span><span>Priority email support &amp; full audit log</span></li>
+            </ul>
+            <a class="btn btn-secondary" href="/support">Start on Scale</a>
+          </div>
+        </div>
+
+        <p class="pricing-note">
+          All subscriptions are billed securely through Shopify Billing. Upgrade, downgrade, or cancel anytime directly inside your Shopify Admin.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <h2>Questions about Shopify B2B setup or Net Terms workflows?</h2>
+            <p>Read the 4-step quick-start guide and FAQ, or reach out directly to our support inbox.</p>
+          </div>
+          <div class="hero-actions" style="margin-bottom: 0;">
+            <a class="btn btn-primary" href="/support">Visit Support</a>
+            <a class="btn btn-secondary" href="mailto:support@cadenceb2b.app">support@cadenceb2b.app</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="/">
+            <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <rect width="32" height="32" rx="7" fill="#0f766e"/>
+              <path d="M9 11h14M9 16h10M9 21h14" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="22" cy="16" r="2.2" fill="#99f6e4"/>
+            </svg>
+            <span>CadenceB2B</span>
+          </a>
+          <p>Native B2B recurring order automation and automatic overdue invoice protection for Shopify merchants.</p>
+        </div>
+        <div class="footer-nav">
+          <div class="footer-col">
+            <h4>Product</h4>
+            <ul>
+              <li><a href="/#features">Features</a></li>
+              <li><a href="/#pricing">Pricing</a></li>
+              <li><a href="/support">Support &amp; FAQ</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Legal</h4>
+            <ul>
+              <li><a href="/privacy">Privacy Policy</a></li>
+              <li><a href="/terms">Terms of Service</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Contact</h4>
+            <ul>
+              <li><a href="mailto:support@cadenceb2b.app">support@cadenceb2b.app</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 CadenceB2B. All rights reserved.</span>
+        <span>CadenceB2B is an independent Shopify app and is not affiliated with Shopify Inc.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

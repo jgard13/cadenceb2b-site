@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terms of Service — CadenceB2B</title>
+  <meta name="description" content="Terms of Service for CadenceB2B on the Shopify App Store: Shopify-managed billing, service availability, acceptable use, and merchant responsibilities.">
+  <link rel="canonical" href="https://cadenceb2b.app/terms">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Cpath d='M9 11h14M9 16h10M9 21h14' stroke='%23ffffff' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='22' cy='16' r='2' fill='%2399f6e4'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-subtle: #f6f6f7;
+      --text: #111827;
+      --text-muted: #4b5563;
+      --text-light: #6b7280;
+      --accent: #0f766e;
+      --accent-hover: #115e59;
+      --accent-soft: #f0fdfa;
+      --accent-border: #99f6e4;
+      --border: #e5e7eb;
+      --radius: 10px;
+      --max-w: 1080px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background-color: var(--bg);
+      line-height: 1.65;
+      font-size: 16px;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 68px;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding: 12px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand:hover {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a[aria-current="page"] {
+      color: var(--text);
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 16px;
+      border-radius: 7px;
+      background-color: var(--accent);
+      color: #ffffff !important;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: background-color 0.15s ease;
+    }
+
+    .nav-cta:hover {
+      background-color: var(--accent-hover);
+      color: #ffffff !important;
+      text-decoration: none;
+    }
+
+    /* Page Header */
+    .page-header {
+      padding: 56px 0 40px;
+      background-color: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .page-kicker {
+      margin: 0 0 8px;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+
+    .page-header h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.85rem, 3vw, 2.4rem);
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+    }
+
+    .page-meta {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.9375rem;
+    }
+
+    /* Legal Content */
+    .legal-wrap {
+      padding: 52px 0 76px;
+    }
+
+    .legal-content {
+      max-width: 780px;
+    }
+
+    .legal-content h2 {
+      margin: 36px 0 12px;
+      font-size: 1.3rem;
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+      color: var(--text);
+      padding-top: 8px;
+    }
+
+    .legal-content h2:first-child {
+      margin-top: 0;
+      padding-top: 0;
+    }
+
+    .legal-content p {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+    }
+
+    .legal-content ul {
+      margin: 0 0 16px;
+      padding-left: 20px;
+      color: var(--text-muted);
+    }
+
+    .legal-content li {
+      margin-bottom: 8px;
+    }
+
+    .legal-content strong {
+      color: var(--text);
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--bg-subtle);
+      border-top: 1px solid var(--border);
+      padding: 48px 0 36px;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 36px;
+      flex-wrap: wrap;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .footer-brand p {
+      margin: 10px 0 0;
+      max-width: 340px;
+      color: var(--text-light);
+    }
+
+    .footer-nav {
+      display: flex;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+
+    .footer-col h4 {
+      margin: 0 0 12px;
+      font-size: 0.8125rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text);
+    }
+
+    .footer-col ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+    }
+
+    .footer-col a {
+      color: var(--text-muted);
+    }
+
+    .footer-col a:hover {
+      color: var(--accent);
+    }
+
+    .footer-bottom {
+      padding-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      color: var(--text-light);
+      font-size: 0.8125rem;
+    }
+
+    @media (max-width: 600px) {
+      .page-header {
+        padding: 40px 0 32px;
+      }
+
+      .legal-wrap {
+        padding: 36px 0 56px;
+      }
+
+      .nav-links {
+        gap: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="#0f766e"/>
+          <path d="M9 11h14M9 16h10M9 21h14" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="22" cy="16" r="2.2" fill="#99f6e4"/>
+        </svg>
+        <span>CadenceB2B</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/#features">Features</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/support">Support</a>
+        <a href="/privacy">Privacy</a>
+        <a class="nav-cta" href="/support">Quick-Start Guide</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-header">
+    <div class="container">
+      <p class="page-kicker">Legal</p>
+      <h1>Terms of Service</h1>
+      <p class="page-meta">Effective Date: November 2026 &middot; CadenceB2B (<a href="https://cadenceb2b.app">cadenceb2b.app</a>)</p>
+    </div>
+  </section>
+
+  <main class="legal-wrap">
+    <div class="container">
+      <article class="legal-content">
+        <h2>1. Agreement to Terms</h2>
+        <p>
+          By installing, accessing, or using the CadenceB2B Shopify application or website at <a href="https://cadenceb2b.app">https://cadenceb2b.app</a> (collectively, the "Service"), you agree to be bound by these Terms of Service ("Terms"). If you install or use the Service on behalf of a business or organization, you represent that you have authority to bind that entity to these Terms.
+        </p>
+
+        <h2>2. Description of the Service</h2>
+        <p>
+          CadenceB2B is a software-as-a-service (SaaS) application for Shopify merchants that automates recurring B2B orders using Shopify's native B2B Companies, Company Locations, Catalogs, and Net Terms, together with Automatic Overdue Invoice Hold checks, transactional email alerts, and audit logging.
+        </p>
+        <p>
+          Full functionality requires an active Shopify store with Shopify B2B features enabled (such as Shopify Plus). You are solely responsible for maintaining your Shopify account in good standing and ensuring your B2B catalog pricing, tax settings, inventory availability, and payment terms are accurately configured in Shopify.
+        </p>
+
+        <h2>3. Plans and Shopify-Managed Billing</h2>
+        <p>
+          CadenceB2B offers subscription tiers based on the number of active recurring schedules:
+        </p>
+        <ul>
+          <li><strong>Free:</strong> $0/month — up to 1 active schedule.</li>
+          <li><strong>Growth:</strong> $39/month — up to 30 active schedules.</li>
+          <li><strong>Scale:</strong> $89/month — unlimited active schedules.</li>
+        </ul>
+        <p>
+          All paid subscriptions, plan upgrades, downgrades, renewals, and cancellations are processed and managed directly through the <strong>Shopify Billing API</strong> and appear on your regular Shopify invoice. CadenceB2B does not collect or store payment card details directly.
+        </p>
+        <p>
+          You may upgrade, downgrade, or cancel your subscription at any time from within CadenceB2B or by uninstalling the App in your Shopify Admin. Unless otherwise required by applicable law or Shopify's billing policies, partial-month refunds are not issued for unused portions of a billing cycle.
+        </p>
+
+        <h2>4. Service Availability and Modifications</h2>
+        <p>
+          We use commercially reasonable efforts to keep the Service reliable, accurate, and available. However, the Service is provided on an "as is" and "as available" basis and depends in part on third-party infrastructure and Shopify APIs. Scheduled maintenance, Shopify API outages, rate limits, or network disruptions may temporarily affect schedule execution or email delivery.
+        </p>
+        <p>
+          We reserve the right to modify, improve, or discontinue features of the Service with reasonable notice where practical.
+        </p>
+
+        <h2>5. Acceptable Use</h2>
+        <p>When using CadenceB2B, you agree not to:</p>
+        <ul>
+          <li>Use the Service for any unlawful purpose or in violation of Shopify's Terms of Service or Acceptable Use Policy.</li>
+          <li>Attempt to bypass plan limits, reverse engineer, decompile, scrape, or disrupt the integrity or performance of the Service.</li>
+          <li>Transmit malicious code, unauthorized automated requests, or abuse transactional email notifications for spam or unsolicited marketing.</li>
+          <li>Misrepresent your relationship with B2B buyers or generate unauthorized orders without appropriate commercial agreement with your buyers.</li>
+        </ul>
+        <p>
+          We reserve the right to suspend or terminate access to the Service if we reasonably detect abuse, security threats, or material violations of these Terms.
+        </p>
+
+        <h2>6. Merchant Responsibility for B2B Orders</h2>
+        <p>
+          CadenceB2B automates order creation and Overdue Hold checks based strictly on the schedule rules you configure and the live status returned by Shopify's APIs at execution time. You remain solely responsible for reviewing generated orders, verifying inventory and shipping commitments, managing buyer credit relationships, and resolving billing disputes with your B2B customers.
+        </p>
+
+        <h2>7. Intellectual Property and Data</h2>
+        <p>
+          CadenceB2B retains all rights, title, and interest in and to the Service, including its software, workflows, user interface, and trademarks. You retain all rights and ownership over your store data, B2B company records, and order information. Our handling of store and personal data is governed by our <a href="/privacy">Privacy Policy</a>.
+        </p>
+
+        <h2>8. Disclaimer of Warranties and Limitation of Liability</h2>
+        <p>
+          To the maximum extent permitted by law, CadenceB2B disclaims all warranties, express or implied, including implied warranties of merchantability, fitness for a particular purpose, and non-infringement.
+        </p>
+        <p>
+          To the maximum extent permitted by law, CadenceB2B shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of profits, revenue, inventory, or data arising out of or related to your use of the Service. In no event shall CadenceB2B's aggregate liability exceed the total subscription fees actually paid by you for the Service during the twelve (12) months immediately preceding the event giving rise to the claim.
+        </p>
+
+        <h2>9. Termination</h2>
+        <p>
+          You may terminate your use of the Service at any time by uninstalling CadenceB2B from your Shopify Admin. Upon uninstallation, active OAuth sessions are deleted immediately, recurring schedules stop executing, and Shopify cancels future recurring app charges. Data removal follows the schedule outlined in our <a href="/privacy">Privacy Policy</a>.
+        </p>
+
+        <h2>10. Changes to These Terms</h2>
+        <p>
+          We may update these Terms from time to time. Any updates will be posted on this page with an updated effective date. Continued use of the Service after revised Terms are posted constitutes acceptance of the changes.
+        </p>
+
+        <h2>11. Contact</h2>
+        <p>
+          If you have questions regarding these Terms of Service or your subscription, please contact:<br>
+          <strong>CadenceB2B</strong><br>
+          Email: <a href="mailto:support@cadenceb2b.app">support@cadenceb2b.app</a><br>
+          Website: <a href="https://cadenceb2b.app">https://cadenceb2b.app</a>
+        </p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="/">
+            <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <rect width="32" height="32" rx="7" fill="#0f766e"/>
+              <path d="M9 11h14M9 16h10M9 21h14" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="22" cy="16" r="2.2" fill="#99f6e4"/>
+            </svg>
+            <span>CadenceB2B</span>
+          </a>
+          <p>Native B2B recurring order automation and automatic overdue invoice protection for Shopify merchants.</p>
+        </div>
+        <div class="footer-nav">
+          <div class="footer-col">
+            <h4>Product</h4>
+            <ul>
+              <li><a href="/#features">Features</a></li>
+              <li><a href="/#pricing">Pricing</a></li>
+              <li><a href="/support">Support &amp; FAQ</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Legal</h4>
+            <ul>
+              <li><a href="/privacy">Privacy Policy</a></li>
+              <li><a href="/terms">Terms of Service</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Contact</h4>
+            <ul>
+              <li><a href="mailto:support@cadenceb2b.app">support@cadenceb2b.app</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 CadenceB2B. All rights reserved.</span>
+        <span>CadenceB2B is an independent Shopify app and is not affiliated with Shopify Inc.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
