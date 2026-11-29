@@ -1,725 +1,932 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Privacy Policy — CadenceB2B</title>
-  <meta name="description" content="CadenceB2B Privacy Policy for Shopify merchants and customers: minimal data access, subprocessors, GDPR webhooks, and data deletion rights.">
-  <link rel="canonical" href="https://cadenceb2b.app/privacy">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Cpath d='M9 11h14M9 16h10M9 21h14' stroke='%23ffffff' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='22' cy='16' r='2' fill='%2399f6e4'/%3E%3C/svg%3E">
-  <style>
-    :root {
-      --bg: #ffffff;
-      --bg-subtle: #f6f6f7;
-      --text: #111827;
-      --text-muted: #4b5563;
-      --text-light: #6b7280;
-      --accent: #0f766e;
-      --accent-hover: #115e59;
-      --accent-soft: #f0fdfa;
-      --accent-border: #99f6e4;
-      --border: #e5e7eb;
-      --radius: 10px;
-      --max-w: 1100px;
-    }
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Privacy Policy — CadenceB2B</title>
+    <meta
+      name="description"
+      content="CadenceB2B Privacy Policy for Shopify merchants and customers: minimal data access, subprocessors, GDPR webhooks, and data deletion rights."
+    />
+    <link rel="canonical" href="https://cadenceb2b.app/privacy" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <style>
+      :root {
+        --bg: #ffffff;
+        --bg-subtle: #f6f6f7;
+        --text: #111827;
+        --text-muted: #4b5563;
+        --text-light: #6b7280;
+        --accent: #0f766e;
+        --accent-hover: #115e59;
+        --accent-soft: #f0fdfa;
+        --accent-border: #99f6e4;
+        --border: #e5e7eb;
+        --radius: 10px;
+        --max-w: 1100px;
+      }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
 
-    html {
-      scroll-behavior: smooth;
-      -webkit-font-smoothing: antialiased;
-      -webkit-text-size-adjust: 100%;
-    }
+      html {
+        scroll-behavior: smooth;
+        -webkit-font-smoothing: antialiased;
+        -webkit-text-size-adjust: 100%;
+      }
 
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      color: var(--text);
-      background-color: var(--bg);
-      line-height: 1.65;
-      font-size: 16px;
-      overflow-x: clip;
-    }
+      body {
+        margin: 0;
+        font-family:
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          Helvetica,
+          Arial,
+          sans-serif;
+        color: var(--text);
+        background-color: var(--bg);
+        line-height: 1.65;
+        font-size: 16px;
+        overflow-x: clip;
+      }
 
-    a {
-      color: var(--accent);
-      text-decoration: none;
-      overflow-wrap: anywhere;
-    }
+      a {
+        color: var(--accent);
+        text-decoration: none;
+        overflow-wrap: anywhere;
+      }
 
-    a:hover {
-      color: var(--accent-hover);
-      text-decoration: underline;
-    }
+      a:hover {
+        color: var(--accent-hover);
+        text-decoration: underline;
+      }
 
-    a:focus-visible,
-    button:focus-visible,
-    label:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-      border-radius: 6px;
-    }
+      a:focus-visible,
+      button:focus-visible,
+      label:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+        border-radius: 6px;
+      }
 
-    .container {
-      width: 100%;
-      max-width: var(--max-w);
-      margin: 0 auto;
-      padding-left: max(clamp(16px, 4vw, 28px), env(safe-area-inset-left));
-      padding-right: max(clamp(16px, 4vw, 28px), env(safe-area-inset-right));
-    }
+      .container {
+        width: 100%;
+        max-width: var(--max-w);
+        margin: 0 auto;
+        padding-left: max(clamp(16px, 4vw, 28px), env(safe-area-inset-left));
+        padding-right: max(clamp(16px, 4vw, 28px), env(safe-area-inset-right));
+      }
 
-    /* Header & Responsive Navigation */
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-    }
+      /* Header & Responsive Navigation */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--border);
+      }
 
-    .header-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      min-height: 64px;
-      gap: 16px;
-      position: relative;
-    }
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 64px;
+        gap: 16px;
+        position: relative;
+      }
 
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--text);
-      font-weight: 700;
-      font-size: 1.0625rem;
-      letter-spacing: -0.02em;
-      flex-shrink: 0;
-      padding: 6px 0;
-    }
-
-    .brand:hover {
-      color: var(--text);
-      text-decoration: none;
-    }
-
-    .brand-mark {
-      width: 28px;
-      height: 28px;
-      flex-shrink: 0;
-    }
-
-    .nav-toggle {
-      position: absolute;
-      opacity: 0;
-      width: 1px;
-      height: 1px;
-      pointer-events: none;
-    }
-
-    .nav-toggle-btn {
-      display: none;
-      align-items: center;
-      justify-content: center;
-      width: 44px;
-      height: 44px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #ffffff;
-      color: var(--text);
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: background-color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .nav-toggle-btn:hover {
-      background-color: var(--bg-subtle);
-      border-color: #d1d5db;
-    }
-
-    .nav-toggle-btn .icon-close {
-      display: none;
-    }
-
-    .nav-toggle:checked ~ .nav-toggle-btn .icon-open {
-      display: none;
-    }
-
-    .nav-toggle:checked ~ .nav-toggle-btn .icon-close {
-      display: block;
-    }
-
-    .nav-toggle:focus-visible ~ .nav-toggle-btn {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-    }
-
-    .nav-links a {
-      color: var(--text-muted);
-      font-size: 0.9375rem;
-      font-weight: 500;
-      text-decoration: none;
-      transition: color 0.15s ease;
-      white-space: nowrap;
-    }
-
-    .nav-links a:hover,
-    .nav-links a[aria-current="page"] {
-      color: var(--text);
-    }
-
-    .nav-cta {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 40px;
-      padding: 8px 16px;
-      border-radius: 7px;
-      background-color: var(--accent);
-      color: #ffffff !important;
-      font-size: 0.875rem;
-      font-weight: 600;
-      transition: background-color 0.15s ease;
-    }
-
-    .nav-cta:hover {
-      background-color: var(--accent-hover);
-      color: #ffffff !important;
-      text-decoration: none;
-    }
-
-    /* Page Header */
-    .page-header {
-      padding: clamp(36px, 6vw, 56px) 0 clamp(28px, 4.5vw, 40px);
-      background-color: var(--bg-subtle);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .page-kicker {
-      margin: 0 0 8px;
-      font-size: 0.8125rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--accent);
-    }
-
-    .page-header h1 {
-      margin: 0 0 12px;
-      font-size: clamp(1.65rem, 3.6vw, 2.4rem);
-      line-height: 1.2;
-      letter-spacing: -0.025em;
-    }
-
-    .page-meta {
-      margin: 0;
-      color: var(--text-muted);
-      font-size: 0.9375rem;
-    }
-
-    /* Legal Content */
-    .legal-wrap {
-      padding: clamp(36px, 5vw, 56px) 0 clamp(52px, 7vw, 76px);
-    }
-
-    .legal-content {
-      max-width: 780px;
-    }
-
-    .legal-content h2 {
-      margin: 34px 0 12px;
-      font-size: clamp(1.18rem, 2.2vw, 1.32rem);
-      line-height: 1.3;
-      letter-spacing: -0.015em;
-      color: var(--text);
-      padding-top: 8px;
-    }
-
-    .legal-content h2:first-child {
-      margin-top: 0;
-      padding-top: 0;
-    }
-
-    .legal-content p {
-      margin: 0 0 14px;
-      color: var(--text-muted);
-      font-size: clamp(0.95rem, 1.4vw, 1rem);
-    }
-
-    .legal-content ul {
-      margin: 0 0 16px;
-      padding-left: 20px;
-      color: var(--text-muted);
-      font-size: clamp(0.95rem, 1.4vw, 1rem);
-    }
-
-    .legal-content li {
-      margin-bottom: 8px;
-    }
-
-    .legal-content strong {
-      color: var(--text);
-    }
-
-    code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.86em;
-      background-color: var(--bg-subtle);
-      border: 1px solid var(--border);
-      padding: 2px 6px;
-      border-radius: 5px;
-      color: var(--text);
-      overflow-wrap: anywhere;
-    }
-
-    .table-wrap {
-      margin: 16px 0 24px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.92rem;
-      text-align: left;
-      background: #ffffff;
-    }
-
-    th, td {
-      padding: 13px 16px;
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
-    }
-
-    tr:last-child td {
-      border-bottom: none;
-    }
-
-    th {
-      background-color: var(--bg-subtle);
-      color: var(--text);
-      font-weight: 600;
-      font-size: 0.82rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    td {
-      color: var(--text-muted);
-    }
-
-    .callout {
-      margin: 24px 0;
-      padding: clamp(16px, 2.5vw, 20px);
-      background-color: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      border-radius: var(--radius);
-      color: var(--text);
-      font-size: 0.9375rem;
-    }
-
-    .callout p {
-      margin: 0;
-      color: var(--text);
-    }
-
-    /* Footer */
-    .site-footer {
-      background-color: var(--bg-subtle);
-      border-top: 1px solid var(--border);
-      padding: clamp(36px, 5vw, 52px) 0 max(32px, env(safe-area-inset-bottom));
-      font-size: 0.875rem;
-      color: var(--text-muted);
-    }
-
-    .footer-grid {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 32px;
-      flex-wrap: wrap;
-      padding-bottom: 28px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .footer-brand p {
-      margin: 10px 0 0;
-      max-width: 340px;
-      color: var(--text-light);
-    }
-
-    .footer-nav {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, auto));
-      gap: 28px 48px;
-    }
-
-    .footer-col h4 {
-      margin: 0 0 12px;
-      font-size: 0.8125rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text);
-    }
-
-    .footer-col ul {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: grid;
-      gap: 4px;
-    }
-
-    .footer-col a {
-      display: inline-block;
-      padding: 4px 0;
-      color: var(--text-muted);
-    }
-
-    .footer-col a:hover {
-      color: var(--accent);
-      text-decoration: none;
-    }
-
-    .footer-bottom {
-      padding-top: 22px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px 20px;
-      flex-wrap: wrap;
-      color: var(--text-light);
-      font-size: 0.8125rem;
-    }
-
-    /* Mobile Navigation Breakpoint */
-    @media (max-width: 768px) {
-      .nav-toggle-btn {
+      .brand {
         display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--text);
+        font-weight: 700;
+        font-size: 1.0625rem;
+        letter-spacing: -0.02em;
+        flex-shrink: 0;
+        padding: 6px 0;
+      }
+
+      .brand:hover {
+        color: var(--text);
+        text-decoration: none;
+      }
+
+      .brand-mark {
+        width: 28px;
+        height: 28px;
+        flex-shrink: 0;
+      }
+
+      .nav-toggle {
+        position: absolute;
+        opacity: 0;
+        width: 1px;
+        height: 1px;
+        pointer-events: none;
+      }
+
+      .nav-toggle-btn {
+        display: none;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: #ffffff;
+        color: var(--text);
+        cursor: pointer;
+        flex-shrink: 0;
+        transition:
+          background-color 0.15s ease,
+          border-color 0.15s ease;
+      }
+
+      .nav-toggle-btn:hover {
+        background-color: var(--bg-subtle);
+        border-color: #d1d5db;
+      }
+
+      .nav-toggle-btn .icon-close {
+        display: none;
+      }
+
+      .nav-toggle:checked ~ .nav-toggle-btn .icon-open {
+        display: none;
+      }
+
+      .nav-toggle:checked ~ .nav-toggle-btn .icon-close {
+        display: block;
+      }
+
+      .nav-toggle:focus-visible ~ .nav-toggle-btn {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
       }
 
       .nav-links {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: calc(-1 * max(clamp(16px, 4vw, 28px), env(safe-area-inset-left)));
-        right: calc(-1 * max(clamp(16px, 4vw, 28px), env(safe-area-inset-right)));
-        background: #ffffff;
-        border-top: 1px solid var(--border);
-        border-bottom: 1px solid var(--border);
-        box-shadow: 0 16px 32px rgba(17, 24, 39, 0.08);
-        flex-direction: column;
-        align-items: stretch;
-        gap: 4px;
-        padding: 12px max(clamp(16px, 4vw, 28px), env(safe-area-inset-left)) 18px;
-      }
-
-      .nav-toggle:checked ~ .nav-links {
         display: flex;
+        align-items: center;
+        gap: 24px;
       }
 
       .nav-links a {
-        display: flex;
-        align-items: center;
-        min-height: 44px;
-        padding: 8px 4px;
-        font-size: 1rem;
+        color: var(--text-muted);
+        font-size: 0.9375rem;
+        font-weight: 500;
+        text-decoration: none;
+        transition: color 0.15s ease;
+        white-space: nowrap;
+      }
+
+      .nav-links a:hover,
+      .nav-links a[aria-current="page"] {
+        color: var(--text);
       }
 
       .nav-cta {
-        margin-top: 8px;
-        min-height: 46px;
-        width: 100%;
+        display: inline-flex;
+        align-items: center;
         justify-content: center;
+        min-height: 40px;
+        padding: 8px 16px;
+        border-radius: 7px;
+        background-color: var(--accent);
+        color: #ffffff !important;
+        font-size: 0.875rem;
+        font-weight: 600;
+        transition: background-color 0.15s ease;
       }
 
-      .footer-nav {
-        width: 100%;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 24px 28px;
+      .nav-cta:hover {
+        background-color: var(--accent-hover);
+        color: #ffffff !important;
+        text-decoration: none;
       }
-    }
 
-    /* Stacked Responsive Table & Small Phones */
-    @media (max-width: 600px) {
+      /* Page Header */
+      .page-header {
+        padding: clamp(36px, 6vw, 56px) 0 clamp(28px, 4.5vw, 40px);
+        background-color: var(--bg-subtle);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .page-kicker {
+        margin: 0 0 8px;
+        font-size: 0.8125rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--accent);
+      }
+
+      .page-header h1 {
+        margin: 0 0 12px;
+        font-size: clamp(1.65rem, 3.6vw, 2.4rem);
+        line-height: 1.2;
+        letter-spacing: -0.025em;
+      }
+
+      .page-meta {
+        margin: 0;
+        color: var(--text-muted);
+        font-size: 0.9375rem;
+      }
+
+      /* Legal Content */
+      .legal-wrap {
+        padding: clamp(36px, 5vw, 56px) 0 clamp(52px, 7vw, 76px);
+      }
+
+      .legal-content {
+        max-width: 780px;
+      }
+
+      .legal-content h2 {
+        margin: 34px 0 12px;
+        font-size: clamp(1.18rem, 2.2vw, 1.32rem);
+        line-height: 1.3;
+        letter-spacing: -0.015em;
+        color: var(--text);
+        padding-top: 8px;
+      }
+
+      .legal-content h2:first-child {
+        margin-top: 0;
+        padding-top: 0;
+      }
+
+      .legal-content p {
+        margin: 0 0 14px;
+        color: var(--text-muted);
+        font-size: clamp(0.95rem, 1.4vw, 1rem);
+      }
+
+      .legal-content ul {
+        margin: 0 0 16px;
+        padding-left: 20px;
+        color: var(--text-muted);
+        font-size: clamp(0.95rem, 1.4vw, 1rem);
+      }
+
+      .legal-content li {
+        margin-bottom: 8px;
+      }
+
+      .legal-content strong {
+        color: var(--text);
+      }
+
+      code {
+        font-family:
+          ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.86em;
+        background-color: var(--bg-subtle);
+        border: 1px solid var(--border);
+        padding: 2px 6px;
+        border-radius: 5px;
+        color: var(--text);
+        overflow-wrap: anywhere;
+      }
+
       .table-wrap {
-        border: none;
-        border-radius: 0;
-        overflow: visible;
-      }
-
-      table, tbody, tr, td {
-        display: block;
-        width: 100%;
-      }
-
-      thead {
-        display: none;
-      }
-
-      tbody {
-        display: grid;
-        gap: 12px;
-      }
-
-      tr {
+        margin: 16px 0 24px;
         border: 1px solid var(--border);
         border-radius: var(--radius);
-        padding: 14px 16px;
+        overflow: hidden;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.92rem;
+        text-align: left;
         background: #ffffff;
       }
 
+      th,
       td {
-        border: none;
-        padding: 0;
+        padding: 13px 16px;
+        border-bottom: 1px solid var(--border);
+        vertical-align: top;
       }
 
-      td:first-child {
-        margin-bottom: 6px;
-        font-size: 0.98rem;
+      tr:last-child td {
+        border-bottom: none;
       }
-    }
 
-    @media (max-width: 540px) {
+      th {
+        background-color: var(--bg-subtle);
+        color: var(--text);
+        font-weight: 600;
+        font-size: 0.82rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+
+      td {
+        color: var(--text-muted);
+      }
+
+      .callout {
+        margin: 24px 0;
+        padding: clamp(16px, 2.5vw, 20px);
+        background-color: var(--accent-soft);
+        border: 1px solid var(--accent-border);
+        border-radius: var(--radius);
+        color: var(--text);
+        font-size: 0.9375rem;
+      }
+
+      .callout p {
+        margin: 0;
+        color: var(--text);
+      }
+
+      /* Footer */
+      .site-footer {
+        background-color: var(--bg-subtle);
+        border-top: 1px solid var(--border);
+        padding: clamp(36px, 5vw, 52px) 0 max(32px, env(safe-area-inset-bottom));
+        font-size: 0.875rem;
+        color: var(--text-muted);
+      }
+
+      .footer-grid {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 32px;
+        flex-wrap: wrap;
+        padding-bottom: 28px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .footer-brand p {
+        margin: 10px 0 0;
+        max-width: 340px;
+        color: var(--text-light);
+      }
+
       .footer-nav {
-        grid-template-columns: 1fr;
-        gap: 22px;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, auto));
+        gap: 28px 48px;
+      }
+
+      .footer-col h4 {
+        margin: 0 0 12px;
+        font-size: 0.8125rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--text);
+      }
+
+      .footer-col ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 4px;
+      }
+
+      .footer-col a {
+        display: inline-block;
+        padding: 4px 0;
+        color: var(--text-muted);
+      }
+
+      .footer-col a:hover {
+        color: var(--accent);
+        text-decoration: none;
       }
 
       .footer-bottom {
-        flex-direction: column;
-        align-items: flex-start;
+        padding-top: 22px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px 20px;
+        flex-wrap: wrap;
+        color: var(--text-light);
+        font-size: 0.8125rem;
       }
-    }
-  </style>
-</head>
-<body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="/">
-        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <rect width="32" height="32" rx="7" fill="#0f766e"/>
-          <path d="M9 11h14M9 16h10M9 21h14" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
-          <circle cx="22" cy="16" r="2.2" fill="#99f6e4"/>
-        </svg>
-        <span>CadenceB2B</span>
-      </a>
 
-      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation menu">
-      <label for="nav-toggle" class="nav-toggle-btn" aria-controls="primary-nav" aria-label="Open menu">
-        <svg class="icon-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-          <path d="M4 7h16M4 12h16M4 17h16"/>
-        </svg>
-        <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-          <path d="M6 6l12 12M18 6l-12 12"/>
-        </svg>
-      </label>
+      /* Mobile Navigation Breakpoint */
+      @media (max-width: 768px) {
+        .nav-toggle-btn {
+          display: inline-flex;
+        }
 
-      <nav class="nav-links" id="primary-nav" aria-label="Main navigation">
-        <a href="/#features">Features</a>
-        <a href="/#pricing">Pricing</a>
-        <a href="/support">Support</a>
-        <a href="/privacy" aria-current="page">Privacy</a>
-        <a class="nav-cta" href="/support">Quick-Start Guide</a>
-      </nav>
-    </div>
-  </header>
+        .nav-links {
+          display: none;
+          position: absolute;
+          top: 100%;
+          left: calc(
+            -1 * max(clamp(16px, 4vw, 28px), env(safe-area-inset-left))
+          );
+          right: calc(
+            -1 * max(clamp(16px, 4vw, 28px), env(safe-area-inset-right))
+          );
+          background: #ffffff;
+          border-top: 1px solid var(--border);
+          border-bottom: 1px solid var(--border);
+          box-shadow: 0 16px 32px rgba(17, 24, 39, 0.08);
+          flex-direction: column;
+          align-items: stretch;
+          gap: 4px;
+          padding: 12px max(clamp(16px, 4vw, 28px), env(safe-area-inset-left))
+            18px;
+        }
 
-  <section class="page-header">
-    <div class="container">
-      <p class="page-kicker">Legal</p>
-      <h1>Privacy Policy</h1>
-      <p class="page-meta">Effective Date: November 2026 &middot; CadenceB2B (<a href="https://cadenceb2b.app">cadenceb2b.app</a>)</p>
-    </div>
-  </section>
+        .nav-toggle:checked ~ .nav-links {
+          display: flex;
+        }
 
-  <main class="legal-wrap">
-    <div class="container">
-      <article class="legal-content">
-        <h2>1. Overview</h2>
-        <p>
-          CadenceB2B ("CadenceB2B", "we", "us", or "our") provides a Shopify B2B recurring order automation and overdue invoice protection application (the "App") available through the Shopify App Store. This Privacy Policy describes how we collect, use, store, and delete data when a merchant installs or uses the App in connection with a Shopify store.
+        .nav-links a {
+          display: flex;
+          align-items: center;
+          min-height: 44px;
+          padding: 8px 4px;
+          font-size: 1rem;
+        }
+
+        .nav-cta {
+          margin-top: 8px;
+          min-height: 46px;
+          width: 100%;
+          justify-content: center;
+        }
+
+        .footer-nav {
+          width: 100%;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 24px 28px;
+        }
+      }
+
+      /* Stacked Responsive Table & Small Phones */
+      @media (max-width: 600px) {
+        .table-wrap {
+          border: none;
+          border-radius: 0;
+          overflow: visible;
+        }
+
+        table,
+        tbody,
+        tr,
+        td {
+          display: block;
+          width: 100%;
+        }
+
+        thead {
+          display: none;
+        }
+
+        tbody {
+          display: grid;
+          gap: 12px;
+        }
+
+        tr {
+          border: 1px solid var(--border);
+          border-radius: var(--radius);
+          padding: 14px 16px;
+          background: #ffffff;
+        }
+
+        td {
+          border: none;
+          padding: 0;
+        }
+
+        td:first-child {
+          margin-bottom: 6px;
+          font-size: 0.98rem;
+        }
+      }
+
+      @media (max-width: 540px) {
+        .footer-nav {
+          grid-template-columns: 1fr;
+          gap: 22px;
+        }
+
+        .footer-bottom {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/">
+          <svg
+            class="brand-mark"
+            viewBox="0 0 32 32"
+            fill="none"
+            aria-hidden="true"
+          >
+            <rect width="32" height="32" rx="7" fill="#0f766e" />
+            <path
+              d="M9 11h14M9 16h10M9 21h14"
+              stroke="#ffffff"
+              stroke-width="2.5"
+              stroke-linecap="round"
+            />
+            <circle cx="22" cy="16" r="2.2" fill="#99f6e4" />
+          </svg>
+          <span>CadenceB2B</span>
+        </a>
+
+        <input
+          type="checkbox"
+          id="nav-toggle"
+          class="nav-toggle"
+          aria-label="Toggle navigation menu"
+        />
+        <label
+          for="nav-toggle"
+          class="nav-toggle-btn"
+          aria-controls="primary-nav"
+          aria-label="Open menu"
+        >
+          <svg
+            class="icon-open"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg
+            class="icon-close"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M6 6l12 12M18 6l-12 12" />
+          </svg>
+        </label>
+
+        <nav class="nav-links" id="primary-nav" aria-label="Main navigation">
+          <a href="/#features">Features</a>
+          <a href="/#pricing">Pricing</a>
+          <a href="/support">Support</a>
+          <a href="/privacy" aria-current="page">Privacy</a>
+          <a class="nav-cta" href="/support">Quick-Start Guide</a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="page-header">
+      <div class="container">
+        <p class="page-kicker">Legal</p>
+        <h1>Privacy Policy</h1>
+        <p class="page-meta">
+          Effective Date: November 2026 &middot; CadenceB2B (<a
+            href="https://cadenceb2b.app"
+            >cadenceb2b.app</a
+          >)
         </p>
-        <p>
-          We follow a strict data-minimization principle: we request and process only the minimum data required to execute B2B recurring order schedules, evaluate Automatic Overdue Invoice Hold rules, send operational email alerts, and maintain an audit log for the merchant.
-        </p>
+      </div>
+    </section>
 
-        <h2>2. Data We Access and Collect</h2>
-        <p>
-          When you install CadenceB2B via Shopify OAuth, the App accesses only the scoped store and B2B records necessary to perform its core functionality:
-        </p>
-        <ul>
-          <li><strong>Shop Domain &amp; Store Metadata:</strong> Your Shopify store domain (e.g., <code>your-store.myshopify.com</code>), timezone, currency, app plan status, and merchant-configured notification settings.</li>
-          <li><strong>B2B Company &amp; Location Details:</strong> Shopify B2B Company names, Company Location identifiers, catalog references, and shipping/billing location associations needed to target recurring schedules.</li>
-          <li><strong>Customer Name &amp; Email:</strong> B2B company contact names and email addresses associated with a Company Location, order notifications, or merchant alert recipients.</li>
-          <li><strong>Order &amp; Draft Order Status:</strong> Order and Draft Order identifiers, line items, fulfillment/financial statuses, and execution history generated or monitored by recurring schedules.</li>
-          <li><strong>Payment Terms:</strong> Shopify B2B payment terms (such as Net 15, Net 30, or Net 60), invoice due dates, and overdue payment statuses used strictly to evaluate Automatic Overdue Invoice Hold conditions before generating scheduled orders.</li>
-        </ul>
-        <p>
-          CadenceB2B does <strong>not</strong> collect or store raw payment card numbers, CVV codes, bank account credentials, or consumer browsing histories.
-        </p>
-
-        <h2>3. How We Use Data</h2>
-        <p>We use the data listed above exclusively to:</p>
-        <ul>
-          <li>Create and execute merchant-configured B2B recurring Draft Invoices and Completed Orders via Shopify's APIs.</li>
-          <li>Check unpaid overdue B2B invoices prior to each scheduled run and pause shipments automatically when Overdue Hold is enabled.</li>
-          <li>Deliver transactional email alerts regarding order creations, overdue holds, and operational errors.</li>
-          <li>Maintain a timestamped audit log visible only to authorized merchant staff inside the App.</li>
-          <li>Provide technical support when you contact <a href="mailto:support@cadenceb2b.app">support@cadenceb2b.app</a>.</li>
-        </ul>
-        <p>
-          We never sell, rent, trade, or share merchant or customer data with third parties for advertising, marketing, or cross-merchant profiling.
-        </p>
-
-        <h2>4. Subprocessors</h2>
-        <p>
-          CadenceB2B relies on a limited set of infrastructure subprocessors to host and deliver the App. Each subprocessor handles data only as needed to provide its respective service:
-        </p>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Subprocessor</th>
-                <th>Role &amp; Purpose</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Shopify</strong></td>
-                <td>E-commerce platform, OAuth authentication, native B2B APIs (Companies, Catalogs, Orders, Payment Terms), and app subscription billing.</td>
-              </tr>
-              <tr>
-                <td><strong>Railway</strong></td>
-                <td>Managed cloud application hosting and secure runtime infrastructure for executing recurring schedule jobs and API endpoints.</td>
-              </tr>
-              <tr>
-                <td><strong>Neon</strong></td>
-                <td>Encrypted serverless PostgreSQL database storage for schedule configurations, session tokens, and merchant audit logs.</td>
-              </tr>
-              <tr>
-                <td><strong>Resend</strong></td>
-                <td>Transactional email delivery for recurring order notifications, overdue hold alerts, and system notices.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h2>5. Mandatory Shopify GDPR Webhooks &amp; Uninstall Cleanup</h2>
-        <p>
-          CadenceB2B implements and honors all mandatory Shopify compliance and lifecycle webhooks:
-        </p>
-        <ul>
-          <li><code>customers/data_request</code>: Upon receiving a customer data request webhook from Shopify, we identify any personal data associated with the specified customer in our database and provide it to the requesting merchant to fulfill the customer's access request.</li>
-          <li><code>customers/redact</code>: Upon receiving a customer redaction webhook from Shopify, we permanently erase or anonymize the specified customer's personal details (such as name and email) stored within CadenceB2B records.</li>
-          <li><code>shop/redact</code>: Following app uninstallation, upon receiving Shopify's mandatory <code>shop/redact</code> webhook (sent 48 hours after uninstall), we permanently delete remaining shop records, schedule configurations, and audit logs associated with that store.</li>
-        </ul>
-        <div class="callout">
+    <main class="legal-wrap">
+      <div class="container">
+        <article class="legal-content">
+          <h2>1. Overview</h2>
           <p>
-            <strong>Immediate Session Deletion on Uninstall:</strong> As soon as a merchant uninstalls CadenceB2B from Shopify Admin, we process Shopify's <code>app/uninstalled</code> webhook to immediately invalidate and delete all active OAuth sessions and access tokens for that shop, halting all scheduled background jobs.
+            CadenceB2B ("CadenceB2B", "we", "us", or "our") provides a Shopify
+            B2B recurring order automation and overdue invoice protection
+            application (the "App") available through the Shopify App Store.
+            This Privacy Policy describes how we collect, use, store, and delete
+            data when a merchant installs or uses the App in connection with a
+            Shopify store.
           </p>
+          <p>
+            We follow a strict data-minimization principle: we request and
+            process only the minimum data required to execute B2B recurring
+            order schedules, evaluate Automatic Overdue Invoice Hold rules, send
+            operational email alerts, and maintain an audit log for the
+            merchant.
+          </p>
+
+          <h2>2. Data We Access and Collect</h2>
+          <p>
+            When you install CadenceB2B via Shopify OAuth, the App accesses only
+            the scoped store and B2B records necessary to perform its core
+            functionality:
+          </p>
+          <ul>
+            <li>
+              <strong>Shop Domain &amp; Store Metadata:</strong> Your Shopify
+              store domain (e.g., <code>your-store.myshopify.com</code>),
+              timezone, currency, app plan status, and merchant-configured
+              notification settings.
+            </li>
+            <li>
+              <strong>B2B Company &amp; Location Details:</strong> Shopify B2B
+              Company names, Company Location identifiers, catalog references,
+              and shipping/billing location associations needed to target
+              recurring schedules.
+            </li>
+            <li>
+              <strong>Customer Name &amp; Email:</strong> B2B company contact
+              names and email addresses associated with a Company Location,
+              order notifications, or merchant alert recipients.
+            </li>
+            <li>
+              <strong>Order &amp; Draft Order Status:</strong> Order and Draft
+              Order identifiers, line items, fulfillment/financial statuses, and
+              execution history generated or monitored by recurring schedules.
+            </li>
+            <li>
+              <strong>Payment Terms:</strong> Shopify B2B payment terms (such as
+              Net 15, Net 30, or Net 60), invoice due dates, and overdue payment
+              statuses used strictly to evaluate Automatic Overdue Invoice Hold
+              conditions before generating scheduled orders.
+            </li>
+          </ul>
+          <p>
+            CadenceB2B does <strong>not</strong> collect or store raw payment
+            card numbers, CVV codes, bank account credentials, or consumer
+            browsing histories.
+          </p>
+
+          <h2>3. How We Use Data</h2>
+          <p>We use the data listed above exclusively to:</p>
+          <ul>
+            <li>
+              Create and execute merchant-configured B2B recurring Draft
+              Invoices and Completed Orders via Shopify's APIs.
+            </li>
+            <li>
+              Check unpaid overdue B2B invoices prior to each scheduled run and
+              pause shipments automatically when Overdue Hold is enabled.
+            </li>
+            <li>
+              Deliver transactional email alerts regarding order creations,
+              overdue holds, and operational errors.
+            </li>
+            <li>
+              Maintain a timestamped audit log visible only to authorized
+              merchant staff inside the App.
+            </li>
+            <li>
+              Provide technical support when you contact
+              <a href="mailto:support@cadenceb2b.app">support@cadenceb2b.app</a
+              >.
+            </li>
+          </ul>
+          <p>
+            We never sell, rent, trade, or share merchant or customer data with
+            third parties for advertising, marketing, or cross-merchant
+            profiling.
+          </p>
+
+          <h2>4. Subprocessors</h2>
+          <p>
+            CadenceB2B relies on a limited set of infrastructure subprocessors
+            to host and deliver the App. Each subprocessor handles data only as
+            needed to provide its respective service:
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Subprocessor</th>
+                  <th>Role &amp; Purpose</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Shopify</strong></td>
+                  <td>
+                    E-commerce platform, OAuth authentication, native B2B APIs
+                    (Companies, Catalogs, Orders, Payment Terms), and app
+                    subscription billing.
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Railway</strong></td>
+                  <td>
+                    Managed cloud application hosting and secure runtime
+                    infrastructure for executing recurring schedule jobs and API
+                    endpoints.
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Neon</strong></td>
+                  <td>
+                    Encrypted serverless PostgreSQL database storage for
+                    schedule configurations, session tokens, and merchant audit
+                    logs.
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Resend</strong></td>
+                  <td>
+                    Transactional email delivery for recurring order
+                    notifications, overdue hold alerts, and system notices.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>5. Mandatory Shopify GDPR Webhooks &amp; Uninstall Cleanup</h2>
+          <p>
+            CadenceB2B implements and honors all mandatory Shopify compliance
+            and lifecycle webhooks:
+          </p>
+          <ul>
+            <li>
+              <code>customers/data_request</code>: Upon receiving a customer
+              data request webhook from Shopify, we identify any personal data
+              associated with the specified customer in our database and provide
+              it to the requesting merchant to fulfill the customer's access
+              request.
+            </li>
+            <li>
+              <code>customers/redact</code>: Upon receiving a customer redaction
+              webhook from Shopify, we permanently erase or anonymize the
+              specified customer's personal details (such as name and email)
+              stored within CadenceB2B records.
+            </li>
+            <li>
+              <code>shop/redact</code>: Following app uninstallation, upon
+              receiving Shopify's mandatory <code>shop/redact</code> webhook
+              (sent 48 hours after uninstall), we permanently delete remaining
+              shop records, schedule configurations, and audit logs associated
+              with that store.
+            </li>
+          </ul>
+          <div class="callout">
+            <p>
+              <strong>Immediate Session Deletion on Uninstall:</strong> As soon
+              as a merchant uninstalls CadenceB2B from Shopify Admin, we process
+              Shopify's <code>app/uninstalled</code> webhook to immediately
+              invalidate and delete all active OAuth sessions and access tokens
+              for that shop, halting all scheduled background jobs.
+            </p>
+          </div>
+
+          <h2>6. Data Security &amp; Retention</h2>
+          <p>
+            All communications between Shopify, merchant browsers, CadenceB2B
+            services, and subprocessors are encrypted in transit using
+            TLS/HTTPS. Stored application data resides in Neon's encrypted
+            PostgreSQL infrastructure with strict access controls.
+          </p>
+          <p>
+            We retain store configuration and audit log data only while the App
+            remains installed and active, or until deletion is requested via
+            Shopify webhooks or direct merchant request.
+          </p>
+
+          <h2>7. Your Privacy Rights (Access &amp; Deletion)</h2>
+          <p>
+            Depending on your jurisdiction (including the European Economic
+            Area, United Kingdom, and California under GDPR, UK GDPR, and
+            CCPA/CPRA), merchants and end customers have the right to request
+            access to, correction of, export of, or permanent deletion of
+            personal data processed by CadenceB2B.
+          </p>
+          <p>
+            To exercise any access or deletion right, or to ask questions about
+            our data practices, email
+            <a href="mailto:support@cadenceb2b.app">support@cadenceb2b.app</a>
+            with your Shopify store domain (<code>.myshopify.com</code>) and
+            details of your request. We respond promptly and within all legally
+            required timeframes.
+          </p>
+
+          <h2>8. Changes to This Privacy Policy</h2>
+          <p>
+            We may update this Privacy Policy periodically to reflect
+            operational, legal, or regulatory changes. The updated effective
+            date will always appear at the top of this page. Continued use of
+            CadenceB2B after updates take effect constitutes acceptance of the
+            revised policy.
+          </p>
+
+          <h2>9. Contact</h2>
+          <p>
+            For privacy inquiries, compliance requests, or data access/deletion
+            requests, contact:<br />
+            <strong>CadenceB2B</strong><br />
+            Email:
+            <a href="mailto:support@cadenceb2b.app">support@cadenceb2b.app</a
+            ><br />
+            Website: <a href="https://cadenceb2b.app">https://cadenceb2b.app</a>
+          </p>
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="/">
+              <svg
+                class="brand-mark"
+                viewBox="0 0 32 32"
+                fill="none"
+                aria-hidden="true"
+              >
+                <rect width="32" height="32" rx="7" fill="#0f766e" />
+                <path
+                  d="M9 11h14M9 16h10M9 21h14"
+                  stroke="#ffffff"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                />
+                <circle cx="22" cy="16" r="2.2" fill="#99f6e4" />
+              </svg>
+              <span>CadenceB2B</span>
+            </a>
+            <p>
+              Native B2B recurring order automation and automatic overdue
+              invoice protection for Shopify merchants.
+            </p>
+          </div>
+          <div class="footer-nav">
+            <div class="footer-col">
+              <h4>Product</h4>
+              <ul>
+                <li><a href="/#features">Features</a></li>
+                <li><a href="/#pricing">Pricing</a></li>
+                <li><a href="/support">Support &amp; FAQ</a></li>
+              </ul>
+            </div>
+            <div class="footer-col">
+              <h4>Legal</h4>
+              <ul>
+                <li><a href="/privacy">Privacy Policy</a></li>
+                <li><a href="/terms">Terms of Service</a></li>
+              </ul>
+            </div>
+            <div class="footer-col">
+              <h4>Contact</h4>
+              <ul>
+                <li>
+                  <a href="mailto:support@cadenceb2b.app"
+                    >support@cadenceb2b.app</a
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
         </div>
-
-        <h2>6. Data Security &amp; Retention</h2>
-        <p>
-          All communications between Shopify, merchant browsers, CadenceB2B services, and subprocessors are encrypted in transit using TLS/HTTPS. Stored application data resides in Neon's encrypted PostgreSQL infrastructure with strict access controls.
-        </p>
-        <p>
-          We retain store configuration and audit log data only while the App remains installed and active, or until deletion is requested via Shopify webhooks or direct merchant request.
-        </p>
-
-        <h2>7. Your Privacy Rights (Access &amp; Deletion)</h2>
-        <p>
-          Depending on your jurisdiction (including the European Economic Area, United Kingdom, and California under GDPR, UK GDPR, and CCPA/CPRA), merchants and end customers have the right to request access to, correction of, export of, or permanent deletion of personal data processed by CadenceB2B.
-        </p>
-        <p>
-          To exercise any access or deletion right, or to ask questions about our data practices, email <a href="mailto:support@cadenceb2b.app">support@cadenceb2b.app</a> with your Shopify store domain (<code>.myshopify.com</code>) and details of your request. We respond promptly and within all legally required timeframes.
-        </p>
-
-        <h2>8. Changes to This Privacy Policy</h2>
-        <p>
-          We may update this Privacy Policy periodically to reflect operational, legal, or regulatory changes. The updated effective date will always appear at the top of this page. Continued use of CadenceB2B after updates take effect constitutes acceptance of the revised policy.
-        </p>
-
-        <h2>9. Contact</h2>
-        <p>
-          For privacy inquiries, compliance requests, or data access/deletion requests, contact:<br>
-          <strong>CadenceB2B</strong><br>
-          Email: <a href="mailto:support@cadenceb2b.app">support@cadenceb2b.app</a><br>
-          Website: <a href="https://cadenceb2b.app">https://cadenceb2b.app</a>
-        </p>
-      </article>
-    </div>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <a class="brand" href="/">
-            <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-              <rect width="32" height="32" rx="7" fill="#0f766e"/>
-              <path d="M9 11h14M9 16h10M9 21h14" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
-              <circle cx="22" cy="16" r="2.2" fill="#99f6e4"/>
-            </svg>
-            <span>CadenceB2B</span>
-          </a>
-          <p>Native B2B recurring order automation and automatic overdue invoice protection for Shopify merchants.</p>
-        </div>
-        <div class="footer-nav">
-          <div class="footer-col">
-            <h4>Product</h4>
-            <ul>
-              <li><a href="/#features">Features</a></li>
-              <li><a href="/#pricing">Pricing</a></li>
-              <li><a href="/support">Support &amp; FAQ</a></li>
-            </ul>
-          </div>
-          <div class="footer-col">
-            <h4>Legal</h4>
-            <ul>
-              <li><a href="/privacy">Privacy Policy</a></li>
-              <li><a href="/terms">Terms of Service</a></li>
-            </ul>
-          </div>
-          <div class="footer-col">
-            <h4>Contact</h4>
-            <ul>
-              <li><a href="mailto:support@cadenceb2b.app">support@cadenceb2b.app</a></li>
-            </ul>
-          </div>
+        <div class="footer-bottom">
+          <span>&copy; 2026 CadenceB2B. All rights reserved.</span>
+          <span
+            >CadenceB2B is an independent Shopify app and is not affiliated with
+            Shopify Inc.</span
+          >
         </div>
       </div>
-      <div class="footer-bottom">
-        <span>&copy; 2026 CadenceB2B. All rights reserved.</span>
-        <span>CadenceB2B is an independent Shopify app and is not affiliated with Shopify Inc.</span>
-      </div>
-    </div>
-  </footer>
-  <script>
-    (function () {
-      var toggle = document.getElementById("nav-toggle");
-      var nav = document.getElementById("primary-nav");
-      if (!toggle || !nav) return;
-      nav.addEventListener("click", function (e) {
-        if (e.target.closest("a")) toggle.checked = false;
-      });
-      document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape") toggle.checked = false;
-      });
-    })();
-  </script>
-</body>
+    </footer>
+    <script>
+      (function () {
+        var toggle = document.getElementById("nav-toggle");
+        var nav = document.getElementById("primary-nav");
+        if (!toggle || !nav) return;
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) toggle.checked = false;
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape") toggle.checked = false;
+        });
+      })();
+    </script>
+  </body>
 </html>
