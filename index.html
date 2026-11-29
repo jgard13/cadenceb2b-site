@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>CadenceB2B — Automated B2B Recurring Orders for Shopify</title>
   <meta name="description" content="Automate B2B recurring orders on Shopify using native Companies, Catalogs, and Net Terms — with Automatic Overdue Invoice Hold so you never ship to overdue accounts.">
   <link rel="canonical" href="https://cadenceb2b.app/">
@@ -24,7 +24,7 @@
       --accent-border: #99f6e4;
       --border: #e5e7eb;
       --radius: 10px;
-      --max-w: 1080px;
+      --max-w: 1100px;
     }
 
     *, *::before, *::after {
@@ -34,6 +34,7 @@
     html {
       scroll-behavior: smooth;
       -webkit-font-smoothing: antialiased;
+      -webkit-text-size-adjust: 100%;
     }
 
     body {
@@ -43,6 +44,7 @@
       background-color: var(--bg);
       line-height: 1.6;
       font-size: 16px;
+      overflow-x: clip;
     }
 
     a {
@@ -54,20 +56,31 @@
       color: var(--accent-hover);
     }
 
+    a:focus-visible,
+    button:focus-visible,
+    label:focus-visible,
+    summary:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 6px;
+    }
+
     .container {
       width: 100%;
       max-width: var(--max-w);
       margin: 0 auto;
-      padding: 0 24px;
+      padding-left: max(clamp(16px, 4vw, 28px), env(safe-area-inset-left));
+      padding-right: max(clamp(16px, 4vw, 28px), env(safe-area-inset-right));
     }
 
-    /* Header */
+    /* Header & Responsive Navigation */
     .site-header {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: rgba(255, 255, 255, 0.94);
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
     }
 
@@ -75,10 +88,9 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 68px;
-      gap: 20px;
-      flex-wrap: wrap;
-      padding: 12px 0;
+      min-height: 64px;
+      gap: 16px;
+      position: relative;
     }
 
     .brand {
@@ -89,6 +101,8 @@
       font-weight: 700;
       font-size: 1.0625rem;
       letter-spacing: -0.02em;
+      flex-shrink: 0;
+      padding: 6px 0;
     }
 
     .brand:hover {
@@ -101,11 +115,55 @@
       flex-shrink: 0;
     }
 
+    .nav-toggle {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+      pointer-events: none;
+    }
+
+    .nav-toggle-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-toggle-btn:hover {
+      background-color: var(--bg-subtle);
+      border-color: #d1d5db;
+    }
+
+    .nav-toggle-btn .icon-close {
+      display: none;
+    }
+
+    .nav-toggle:checked ~ .nav-toggle-btn .icon-open {
+      display: none;
+    }
+
+    .nav-toggle:checked ~ .nav-toggle-btn .icon-close {
+      display: block;
+    }
+
+    .nav-toggle:focus-visible ~ .nav-toggle-btn {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
     .nav-links {
       display: flex;
       align-items: center;
       gap: 24px;
-      flex-wrap: wrap;
     }
 
     .nav-links a {
@@ -113,6 +171,7 @@
       font-size: 0.9375rem;
       font-weight: 500;
       transition: color 0.15s ease;
+      white-space: nowrap;
     }
 
     .nav-links a:hover,
@@ -124,6 +183,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      min-height: 40px;
       padding: 8px 16px;
       border-radius: 7px;
       background-color: var(--accent);
@@ -144,12 +204,14 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 12px 22px;
+      min-height: 46px;
+      padding: 11px 22px;
       border-radius: 8px;
       font-weight: 600;
       font-size: 0.95rem;
       border: 1px solid transparent;
       cursor: pointer;
+      text-align: center;
       transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
 
@@ -177,15 +239,15 @@
 
     /* Hero */
     .hero {
-      padding: 76px 0 68px;
+      padding: clamp(44px, 7vw, 80px) 0 clamp(40px, 6vw, 72px);
       background: linear-gradient(180deg, #ffffff 0%, var(--bg-subtle) 100%);
       border-bottom: 1px solid var(--border);
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 48px;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: clamp(28px, 4.5vw, 52px);
       align-items: center;
     }
 
@@ -201,20 +263,20 @@
       font-size: 0.8125rem;
       font-weight: 600;
       letter-spacing: 0.01em;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .hero h1 {
-      margin: 0 0 20px;
-      font-size: clamp(2rem, 3.6vw, 2.85rem);
-      line-height: 1.15;
+      margin: 0 0 18px;
+      font-size: clamp(1.75rem, 4.2vw, 2.85rem);
+      line-height: 1.14;
       letter-spacing: -0.03em;
       color: var(--text);
     }
 
     .hero-subtitle {
-      margin: 0 0 30px;
-      font-size: 1.09375rem;
+      margin: 0 0 28px;
+      font-size: clamp(0.98rem, 1.5vw, 1.09375rem);
       line-height: 1.65;
       color: var(--text-muted);
       max-width: 580px;
@@ -230,15 +292,24 @@
     .hero-meta {
       display: flex;
       flex-wrap: wrap;
-      gap: 18px;
-      font-size: 0.875rem;
+      gap: 10px 16px;
+      font-size: 0.85rem;
       color: var(--text-light);
     }
 
-    .hero-meta span {
+    .hero-meta-item {
       display: inline-flex;
       align-items: center;
       gap: 6px;
+    }
+
+    .hero-meta-item::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      flex-shrink: 0;
     }
 
     /* Product Preview Card */
@@ -248,13 +319,16 @@
       border-radius: 12px;
       box-shadow: 0 10px 30px rgba(17, 24, 39, 0.05);
       overflow: hidden;
+      min-width: 0;
     }
 
     .preview-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 18px;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 13px 16px;
       background-color: var(--bg-subtle);
       border-bottom: 1px solid var(--border);
       font-size: 0.8125rem;
@@ -263,13 +337,13 @@
     }
 
     .preview-body {
-      padding: 16px 18px;
+      padding: 14px 16px;
       display: grid;
       gap: 12px;
     }
 
     .schedule-row {
-      padding: 14px;
+      padding: 13px 14px;
       border: 1px solid var(--border);
       border-radius: 8px;
       background: #ffffff;
@@ -284,19 +358,22 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      flex-wrap: wrap;
+      gap: 8px 10px;
       margin-bottom: 6px;
     }
 
     .schedule-name {
       font-weight: 600;
-      font-size: 0.9375rem;
+      font-size: 0.92rem;
       color: var(--text);
+      overflow-wrap: break-word;
     }
 
     .schedule-meta {
       font-size: 0.8125rem;
       color: var(--text-muted);
+      line-height: 1.5;
     }
 
     .pill {
@@ -322,19 +399,21 @@
     }
 
     .preview-footer {
-      padding: 12px 18px;
+      padding: 11px 16px;
       border-top: 1px solid var(--border);
       background-color: var(--bg-subtle);
       font-size: 0.78rem;
       color: var(--text-light);
       display: flex;
       justify-content: space-between;
-      gap: 12px;
+      flex-wrap: wrap;
+      gap: 6px 12px;
     }
 
     /* Sections */
     .section {
-      padding: 76px 0;
+      padding: clamp(48px, 7vw, 80px) 0;
+      scroll-margin-top: 72px;
     }
 
     .section-subtle {
@@ -345,7 +424,7 @@
 
     .section-header {
       max-width: 660px;
-      margin-bottom: 44px;
+      margin-bottom: clamp(28px, 4vw, 44px);
     }
 
     .section-kicker {
@@ -359,8 +438,8 @@
 
     .section-header h2 {
       margin: 0 0 12px;
-      font-size: clamp(1.55rem, 2.6vw, 2.05rem);
-      line-height: 1.2;
+      font-size: clamp(1.4rem, 3vw, 2.05rem);
+      line-height: 1.22;
       letter-spacing: -0.025em;
       color: var(--text);
     }
@@ -368,21 +447,21 @@
     .section-header p {
       margin: 0;
       color: var(--text-muted);
-      font-size: 1.02rem;
+      font-size: clamp(0.95rem, 1.4vw, 1.02rem);
     }
 
     /* Benefits */
     .benefits-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(16px, 2.5vw, 24px);
     }
 
     .card {
       background: #ffffff;
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 28px;
+      padding: clamp(20px, 3vw, 28px);
     }
 
     .icon-box {
@@ -395,12 +474,12 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .card h3 {
       margin: 0 0 10px;
-      font-size: 1.125rem;
+      font-size: 1.08rem;
       line-height: 1.35;
       letter-spacing: -0.015em;
     }
@@ -414,15 +493,15 @@
     /* Workflow Strip */
     .workflow-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(14px, 2vw, 20px);
     }
 
     .workflow-step {
       background: #ffffff;
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 22px;
+      padding: clamp(18px, 2.5vw, 22px);
     }
 
     .step-num {
@@ -436,7 +515,7 @@
       color: #ffffff;
       font-size: 0.8125rem;
       font-weight: 700;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .workflow-step h3 {
@@ -453,8 +532,8 @@
     /* Pricing */
     .pricing-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(16px, 2.5vw, 24px);
       align-items: stretch;
     }
 
@@ -462,7 +541,7 @@
       background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 32px 28px;
+      padding: clamp(22px, 3vw, 32px) clamp(20px, 2.6vw, 28px);
       display: flex;
       flex-direction: column;
     }
@@ -470,15 +549,15 @@
     .plan-card.featured {
       border: 2px solid var(--accent);
       box-shadow: 0 12px 28px rgba(15, 118, 110, 0.08);
-      position: relative;
     }
 
     .plan-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
     }
 
     .plan-name {
@@ -505,7 +584,7 @@
     }
 
     .plan-price .amount {
-      font-size: 2.4rem;
+      font-size: clamp(2rem, 3.2vw, 2.4rem);
       font-weight: 800;
       letter-spacing: -0.03em;
       line-height: 1;
@@ -518,8 +597,8 @@
     }
 
     .plan-limit {
-      margin: 0 0 22px;
-      padding-bottom: 20px;
+      margin: 0 0 20px;
+      padding-bottom: 18px;
       border-bottom: 1px solid var(--border);
       font-weight: 600;
       font-size: 0.95rem;
@@ -528,7 +607,7 @@
 
     .plan-features {
       list-style: none;
-      margin: 0 0 28px;
+      margin: 0 0 24px;
       padding: 0;
       display: grid;
       gap: 11px;
@@ -555,41 +634,53 @@
     }
 
     .pricing-note {
-      margin-top: 24px;
+      margin-top: 22px;
       font-size: 0.875rem;
       color: var(--text-light);
     }
 
     /* Bottom CTA */
+    .cta-section {
+      padding-top: 0;
+    }
+
     .cta-banner {
       background-color: var(--bg-subtle);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 40px 36px;
+      padding: clamp(24px, 4vw, 40px) clamp(20px, 4vw, 36px);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 28px;
+      gap: 24px;
       flex-wrap: wrap;
     }
 
     .cta-banner h2 {
       margin: 0 0 8px;
-      font-size: 1.5rem;
+      font-size: clamp(1.25rem, 2.5vw, 1.5rem);
       letter-spacing: -0.02em;
+      line-height: 1.25;
     }
 
     .cta-banner p {
       margin: 0;
       color: var(--text-muted);
       max-width: 560px;
+      font-size: 0.95rem;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
     }
 
     /* Footer */
     .site-footer {
       background-color: var(--bg-subtle);
       border-top: 1px solid var(--border);
-      padding: 48px 0 36px;
+      padding: clamp(36px, 5vw, 52px) 0 max(32px, env(safe-area-inset-bottom));
       font-size: 0.875rem;
       color: var(--text-muted);
     }
@@ -598,7 +689,7 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 36px;
+      gap: 32px;
       flex-wrap: wrap;
       padding-bottom: 28px;
       border-bottom: 1px solid var(--border);
@@ -611,9 +702,9 @@
     }
 
     .footer-nav {
-      display: flex;
-      gap: 48px;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, auto));
+      gap: 28px 48px;
     }
 
     .footer-col h4 {
@@ -629,11 +720,14 @@
       margin: 0;
       padding: 0;
       display: grid;
-      gap: 8px;
+      gap: 4px;
     }
 
     .footer-col a {
+      display: inline-block;
+      padding: 4px 0;
       color: var(--text-muted);
+      overflow-wrap: anywhere;
     }
 
     .footer-col a:hover {
@@ -645,16 +739,20 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
+      gap: 10px 20px;
       flex-wrap: wrap;
       color: var(--text-light);
       font-size: 0.8125rem;
     }
 
-    @media (max-width: 920px) {
+    /* Tablet Breakpoint */
+    @media (max-width: 960px) {
       .hero-grid {
         grid-template-columns: 1fr;
-        gap: 36px;
+      }
+
+      .preview-card {
+        max-width: 640px;
       }
 
       .benefits-grid,
@@ -663,29 +761,83 @@
       }
 
       .workflow-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
-    @media (max-width: 600px) {
-      .hero {
-        padding: 48px 0 44px;
+    /* Mobile Navigation Breakpoint */
+    @media (max-width: 768px) {
+      .nav-toggle-btn {
+        display: inline-flex;
       }
 
-      .section {
-        padding: 52px 0;
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: calc(-1 * max(clamp(16px, 4vw, 28px), env(safe-area-inset-left)));
+        right: calc(-1 * max(clamp(16px, 4vw, 28px), env(safe-area-inset-right)));
+        background: #ffffff;
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        box-shadow: 0 16px 32px rgba(17, 24, 39, 0.08);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        padding: 12px max(clamp(16px, 4vw, 28px), env(safe-area-inset-left)) 18px;
       }
 
+      .nav-toggle:checked ~ .nav-links {
+        display: flex;
+      }
+
+      .nav-links a {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 8px 4px;
+        font-size: 1rem;
+      }
+
+      .nav-cta {
+        margin-top: 8px;
+        min-height: 46px;
+        width: 100%;
+        justify-content: center;
+      }
+
+      .footer-nav {
+        width: 100%;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px 28px;
+      }
+    }
+
+    /* Small Phone Breakpoint */
+    @media (max-width: 540px) {
       .workflow-grid {
         grid-template-columns: 1fr;
       }
 
-      .nav-links {
-        gap: 16px;
+      .hero-actions,
+      .cta-actions {
+        flex-direction: column;
+        width: 100%;
       }
 
-      .cta-banner {
-        padding: 28px 22px;
+      .hero-actions .btn,
+      .cta-actions .btn {
+        width: 100%;
+      }
+
+      .footer-nav {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
       }
     }
   </style>
@@ -701,7 +853,18 @@
         </svg>
         <span>CadenceB2B</span>
       </a>
-      <nav class="nav-links" aria-label="Main navigation">
+
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation menu">
+      <label for="nav-toggle" class="nav-toggle-btn" aria-controls="primary-nav" aria-label="Open menu">
+        <svg class="icon-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+        <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6l-12 12"/>
+        </svg>
+      </label>
+
+      <nav class="nav-links" id="primary-nav" aria-label="Main navigation">
         <a href="/#features">Features</a>
         <a href="/#pricing">Pricing</a>
         <a href="/support">Support</a>
@@ -725,11 +888,9 @@
             <a class="btn btn-secondary" href="/support">How It Works</a>
           </div>
           <div class="hero-meta">
-            <span>Native Shopify B2B APIs</span>
-            <span>&middot;</span>
-            <span>Automatic Overdue Hold</span>
-            <span>&middot;</span>
-            <span>Billed via Shopify</span>
+            <span class="hero-meta-item">Native Shopify B2B APIs</span>
+            <span class="hero-meta-item">Automatic Overdue Hold</span>
+            <span class="hero-meta-item">Billed via Shopify</span>
           </div>
         </div>
 
@@ -919,14 +1080,14 @@
       </div>
     </section>
 
-    <section class="section" style="padding-top: 0;">
+    <section class="section cta-section">
       <div class="container">
         <div class="cta-banner">
           <div>
             <h2>Questions about Shopify B2B setup or Net Terms workflows?</h2>
             <p>Read the 4-step quick-start guide and FAQ, or reach out directly to our support inbox.</p>
           </div>
-          <div class="hero-actions" style="margin-bottom: 0;">
+          <div class="cta-actions">
             <a class="btn btn-primary" href="/support">Visit Support</a>
             <a class="btn btn-secondary" href="mailto:support@cadenceb2b.app">support@cadenceb2b.app</a>
           </div>
@@ -979,5 +1140,18 @@
       </div>
     </div>
   </footer>
+  <script>
+    (function () {
+      var toggle = document.getElementById("nav-toggle");
+      var nav = document.getElementById("primary-nav");
+      if (!toggle || !nav) return;
+      nav.addEventListener("click", function (e) {
+        if (e.target.closest("a")) toggle.checked = false;
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") toggle.checked = false;
+      });
+    })();
+  </script>
 </body>
 </html>
