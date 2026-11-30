@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CadenceB2B — Proof of Resolution (2.1.1)</title>
+    <style>
+      body {
+        font-family:
+          system-ui,
+          -apple-system,
+          sans-serif;
+        max-width: 1080px;
+        margin: 40px auto;
+        padding: 0 20px;
+        color: #111827;
+        line-height: 1.5;
+      }
+      h1 {
+        font-size: 22px;
+        margin-bottom: 8px;
+      }
+      ul {
+        margin-top: 8px;
+        margin-bottom: 28px;
+      }
+      figure {
+        margin: 0 0 32px;
+      }
+      figcaption {
+        font-weight: 600;
+        margin-bottom: 8px;
+      }
+      img {
+        width: 100%;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      }
+    </style>
+  </head>
+  <body>
+    <h1>CadenceB2B — Requirement 2.1.1 Resolution</h1>
+    <p>
+      Resolved
+      <code>purchasingEntity.purchasingCompany.companyContactId</code> null
+      validation error on B2B draft order execution:
+    </p>
+    <ul>
+      <li>
+        <strong>Company Contact required &amp; auto-selected:</strong>
+        automatically selects the location-assigned contact,
+        <code>mainContact</code>, or first available contact; shows a warning
+        banner if a company has no contacts.
+      </li>
+      <li>
+        <strong>Backend auto-resolution:</strong> existing schedules missing a
+        contact resolve and persist a valid <code>companyContactId</code> before
+        calling <code>draftOrderCreate</code>.
+      </li>
+    </ul>
+    <figure>
+      <figcaption>
+        1. Create Schedule — Required &amp; auto-selected Company Contact (Draft
+        Only)
+      </figcaption>
+      <img
+        src="./01-contact-required.png"
+        alt="Create schedule with auto-selected Company Contact"
+      />
+    </figure>
+    <figure>
+      <figcaption>
+        2. Dashboard — Successful "Run Now (Test)" execution with no errors
+      </figcaption>
+      <img
+        src="./02-run-now-success.png"
+        alt="Dashboard after successful Run Now Test"
+      />
+    </figure>
+    <figure>
+      <figcaption>
+        3. Schedule Detail — Recent Execution Logs showing "Success" and created
+        Draft Order
+      </figcaption>
+      <img
+        src="./03-execution-logs-success.png"
+        alt="Recent Execution Logs showing Success status"
+      />
+    </figure>
+  </body>
+</html>
