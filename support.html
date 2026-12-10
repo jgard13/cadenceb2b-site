@@ -679,10 +679,15 @@
         <nav class="nav-links" id="primary-nav" aria-label="Main navigation">
           <a href="/#features">Features</a>
           <a href="/#pricing">Pricing</a>
+          <a href="/guides/shopify-b2b-recurring-orders-net-terms/">Guides</a>
           <a href="/support" aria-current="page">Support</a>
           <a href="/privacy">Privacy</a>
-          <a class="nav-cta" href="mailto:support@cadenceb2b.app"
-            >Contact Support</a
+          <a
+            class="nav-cta"
+            href="https://apps.shopify.com/cadenceb2b"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Install on Shopify</a
           >
         </nav>
       </div>
@@ -718,10 +723,16 @@
               <div>
                 <h3>Install CadenceB2B</h3>
                 <p>
-                  Install the app from the Shopify App Store and authorize the
-                  requested B2B, order, and payment-term permissions in your
-                  Shopify Admin. Your store starts automatically on the Free
-                  plan (1 active schedule).
+                  Install the app from the
+                  <a
+                    href="https://apps.shopify.com/cadenceb2b"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Shopify App Store</a
+                  >
+                  and authorize the requested B2B, order, and payment-term
+                  permissions in your Shopify Admin. Your store starts
+                  automatically on the Free plan (1 active schedule).
                 </p>
               </div>
             </div>
@@ -742,12 +753,14 @@
             <div class="step-card">
               <div class="step-number">3</div>
               <div>
-                <h3>Configure Frequency &amp; Net Terms</h3>
+                <h3>Configure Frequency &amp; Execution Mode</h3>
                 <p>
                   Choose the recurring interval (weekly, bi-weekly, monthly, or
-                  custom), pick your next run date, and select whether to create
-                  a Draft Invoice or a Completed Order applying the location's
-                  Shopify Net Terms.
+                  custom), pick your next run date, and select an execution
+                  mode: <strong>Send Invoice</strong> (creates a B2B Draft Order
+                  with native Net Terms and automatically sends the official
+                  Shopify Checkout invoice link) or <strong>Draft Only</strong>
+                  (stages the Draft Order in Shopify Admin for manual review).
                 </p>
               </div>
             </div>
@@ -812,22 +825,24 @@
 
             <details class="faq-item">
               <summary>
-                What is the difference between a Draft Invoice and a Complete
-                Order with Net Terms?
+                What is the difference between Send Invoice and Draft Only mode?
               </summary>
               <div class="faq-answer">
                 <p>
-                  <strong>Draft Invoice</strong> generates a Shopify B2B Draft
-                  Order on the scheduled date so your team or the B2B buyer can
-                  review quantities, adjust shipping, or pay before converting
-                  it into a live order.
+                  <strong>Send Invoice</strong> generates a Shopify B2B Draft
+                  Order on the scheduled date with the Company Location's
+                  assigned B2B Catalog pricing and native Shopify Payment Terms
+                  (such as Net 15, Net 30, or Net 60), and automatically emails
+                  the buyer the official <strong>Shopify Checkout</strong>
+                  invoice link so they can review and confirm the order directly
+                  through Shopify Checkout.
                 </p>
                 <p>
-                  <strong>Complete Order with Net Terms</strong> creates a
-                  finalized Shopify order immediately using the Company
-                  Location's assigned Shopify Payment Terms (such as Net 15, Net
-                  30, or Net 60). The order enters your fulfillment workflow
-                  right away while Shopify tracks the invoice due date natively.
+                  <strong>Draft Only</strong> creates the same B2B Draft Order
+                  with Catalog pricing and Net Terms and leaves it ready inside
+                  your Shopify Admin without emailing the buyer, so your team
+                  can inspect quantities, adjust shipping, or send the invoice
+                  manually.
                 </p>
               </div>
             </details>
@@ -838,11 +853,11 @@
                 <p>
                   All subscriptions (Free at $0/mo, Growth at $39/mo, and Scale
                   at $89/mo) are managed through
-                  <strong>Shopify Billing</strong>. You can upgrade or downgrade
-                  anytime from the Billing tab inside CadenceB2B in your Shopify
-                  Admin. To cancel completely, uninstall CadenceB2B from your
-                  Shopify Admin Apps settings — Shopify automatically stops
-                  recurring charges and active app sessions are removed
+                  <strong>Shopify Managed Pricing</strong>. You can upgrade or
+                  downgrade anytime from your Shopify Admin or the Billing tab
+                  inside CadenceB2B. To cancel completely, uninstall CadenceB2B
+                  from your Shopify Admin Apps settings — Shopify automatically
+                  stops recurring charges and active app sessions are removed
                   immediately.
                 </p>
               </div>
@@ -874,8 +889,8 @@
               <h2>Need help configuring a B2B schedule?</h2>
               <p>
                 Send your store domain and workflow details to our support
-                inbox. We are happy to help verify Net Terms, Draft Invoice
-                settings, or Overdue Hold behavior.
+                inbox. We are happy to help verify Net Terms, Send Invoice or
+                Draft Only settings, or Overdue Hold behavior.
               </p>
             </div>
             <a class="btn btn-primary" href="mailto:support@cadenceb2b.app"
@@ -919,6 +934,11 @@
               <ul>
                 <li><a href="/#features">Features</a></li>
                 <li><a href="/#pricing">Pricing</a></li>
+                <li>
+                  <a href="/guides/shopify-b2b-recurring-orders-net-terms/"
+                    >B2B Recurring Orders Guide</a
+                  >
+                </li>
                 <li><a href="/support">Support &amp; FAQ</a></li>
               </ul>
             </div>

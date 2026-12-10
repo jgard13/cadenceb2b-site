@@ -1,0 +1,1482 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>
+      How to Set Up Recurring B2B Orders on Shopify Plus (Without Breaking Net
+      Terms) | CadenceB2B
+    </title>
+    <meta
+      name="description"
+      content="Set up recurring B2B orders on Shopify Plus using Company Locations, B2B Catalogs, Net 15/30/60 terms, Shopify Checkout invoices, and Overdue Hold."
+    />
+    <link
+      rel="canonical"
+      href="https://cadenceb2b.app/guides/shopify-b2b-recurring-orders-net-terms/"
+    />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+
+    <meta
+      property="og:title"
+      content="How to Set Up Recurring B2B Orders on Shopify Plus (Without Breaking Net Terms) | CadenceB2B"
+    />
+    <meta
+      property="og:description"
+      content="Technical guide for Shopify Plus B2B operators: automate recurring standing orders with Company Locations, B2B Catalogs, Net 15/30/60 terms, Shopify Checkout invoices, and Overdue Hold."
+    />
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:url"
+      content="https://cadenceb2b.app/guides/shopify-b2b-recurring-orders-net-terms/"
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "How to Set Up Recurring B2B Orders on Shopify Plus (Without Breaking Net Terms)",
+            "description": "Set up recurring B2B orders on Shopify Plus using Company Locations, B2B Catalogs, Net 15/30/60 terms, Shopify Checkout invoices, and Overdue Hold.",
+            "datePublished": "2026-12-10",
+            "dateModified": "2026-12-10",
+            "inLanguage": "en",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://cadenceb2b.app/guides/shopify-b2b-recurring-orders-net-terms/"
+            },
+            "author": {
+              "@type": "Organization",
+              "name": "CadenceB2B",
+              "url": "https://cadenceb2b.app"
+            },
+            "publisher": {
+              "@type": "Organization",
+              "name": "CadenceB2B",
+              "url": "https://cadenceb2b.app",
+              "logo": {
+                "@type": "ImageObject",
+                "url": "https://cadenceb2b.app/favicon.png"
+              }
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Does this recurring B2B workflow support native Shopify Net 15, Net 30, and Net 60 Payment Terms?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Because each scheduled run generates a native Shopify B2B Draft Order bound to a Company Location, Shopify automatically inherits the Payment Terms assigned to that location (such as Net 15, Net 30, or Net 60). When the buyer completes the official Shopify Checkout invoice, Shopify calculates and tracks the invoice due date natively."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is automating B2B Draft Orders and invoice links compliant with Shopify Checkout requirements?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. CadenceB2B uses two compliant execution modes: Send Invoice creates the B2B Draft Order and automatically delivers Shopify's official Checkout invoice link to the assigned Company Contact, while Draft Only stages the Draft Order inside Shopify Admin for manual review. Buyers always confirm orders and payment terms through Shopify's official Checkout."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How are B2B Catalog prices and quantity rules handled when wholesale pricing changes?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Prices are resolved dynamically against the Shopify B2B Catalog assigned to the Company Location at the time the Draft Order is created. If you update contract prices, tier discounts, or quantity rules in Shopify B2B Catalogs, the next scheduled Draft Order automatically reflects the updated pricing without editing individual schedules."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What happens if a Company Location has an overdue Net Terms invoice when a recurring schedule is due?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "When Overdue Invoice Hold is enabled, CadenceB2B checks Shopify for unpaid orders past their Net Terms due date on that specific Company Location before creating the next Draft Order. If an overdue balance exists, the schedule is automatically paused, no invoice or draft is generated, the decision is recorded in the audit log, and an alert email is sent to your operations team until the balance is settled."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <style>
+      :root {
+        --bg: #0b1214;
+        --bg-elevated: #101b1e;
+        --bg-card: #132125;
+        --text: #f1f5f9;
+        --text-muted: #94a3b8;
+        --text-soft: #cbd5e1;
+        --accent: #14b8a6;
+        --accent-hover: #2dd4bf;
+        --accent-deep: #0f766e;
+        --accent-soft: rgba(20, 184, 166, 0.12);
+        --accent-border: rgba(20, 184, 166, 0.34);
+        --border: rgba(148, 163, 184, 0.16);
+        --border-strong: rgba(148, 163, 184, 0.28);
+        --radius: 10px;
+        --max-w: 1100px;
+        --reading-w: 760px;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        -webkit-font-smoothing: antialiased;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        margin: 0;
+        font-family:
+          "Inter",
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          Helvetica,
+          Arial,
+          sans-serif;
+        color: var(--text);
+        background-color: var(--bg);
+        background-image: radial-gradient(
+          900px 420px at 50% -80px,
+          rgba(15, 118, 110, 0.24),
+          transparent 70%
+        );
+        background-repeat: no-repeat;
+        line-height: 1.7;
+        font-size: 16px;
+        overflow-x: clip;
+      }
+
+      a {
+        color: var(--accent);
+        text-decoration: none;
+        overflow-wrap: anywhere;
+      }
+
+      a:hover {
+        color: var(--accent-hover);
+        text-decoration: underline;
+      }
+
+      a:focus-visible,
+      button:focus-visible,
+      label:focus-visible,
+      summary:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+        border-radius: 6px;
+      }
+
+      .container {
+        width: 100%;
+        max-width: var(--max-w);
+        margin: 0 auto;
+        padding-left: max(clamp(16px, 4vw, 28px), env(safe-area-inset-left));
+        padding-right: max(clamp(16px, 4vw, 28px), env(safe-area-inset-right));
+      }
+
+      .reading-container {
+        width: 100%;
+        max-width: calc(var(--reading-w) + 56px);
+        margin: 0 auto;
+        padding-left: max(clamp(16px, 4vw, 28px), env(safe-area-inset-left));
+        padding-right: max(clamp(16px, 4vw, 28px), env(safe-area-inset-right));
+      }
+
+      /* Header & Navigation */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: rgba(11, 18, 20, 0.88);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 64px;
+        gap: 16px;
+        position: relative;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--text);
+        font-weight: 700;
+        font-size: 1.0625rem;
+        letter-spacing: -0.02em;
+        flex-shrink: 0;
+        padding: 6px 0;
+      }
+
+      .brand:hover {
+        color: var(--text);
+        text-decoration: none;
+      }
+
+      .brand-mark {
+        width: 28px;
+        height: 28px;
+        flex-shrink: 0;
+      }
+
+      .nav-toggle {
+        position: absolute;
+        opacity: 0;
+        width: 1px;
+        height: 1px;
+        pointer-events: none;
+      }
+
+      .nav-toggle-btn {
+        display: none;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        border-radius: 8px;
+        border: 1px solid var(--border-strong);
+        background: var(--bg-elevated);
+        color: var(--text);
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+
+      .nav-toggle-btn .icon-close {
+        display: none;
+      }
+
+      .nav-toggle:checked ~ .nav-toggle-btn .icon-open {
+        display: none;
+      }
+
+      .nav-toggle:checked ~ .nav-toggle-btn .icon-close {
+        display: block;
+      }
+
+      .nav-toggle:focus-visible ~ .nav-toggle-btn {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+      }
+
+      .nav-links a {
+        color: var(--text-muted);
+        font-size: 0.9375rem;
+        font-weight: 500;
+        text-decoration: none;
+        transition: color 0.15s ease;
+        white-space: nowrap;
+      }
+
+      .nav-links a:hover,
+      .nav-links a[aria-current="page"] {
+        color: var(--text);
+      }
+
+      .nav-cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 40px;
+        padding: 8px 16px;
+        border-radius: 7px;
+        background-color: var(--accent-deep);
+        border: 1px solid var(--accent-border);
+        color: #ffffff !important;
+        font-size: 0.875rem;
+        font-weight: 600;
+        transition:
+          background-color 0.15s ease,
+          border-color 0.15s ease;
+      }
+
+      .nav-cta:hover {
+        background-color: var(--accent);
+        color: #062120 !important;
+        text-decoration: none;
+      }
+
+      /* Article Header */
+      .article-hero {
+        padding: clamp(44px, 7vw, 72px) 0 clamp(28px, 4.5vw, 40px);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .breadcrumb {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.84rem;
+        color: var(--text-muted);
+        margin-bottom: 18px;
+      }
+
+      .breadcrumb a {
+        color: var(--text-muted);
+      }
+
+      .breadcrumb a:hover {
+        color: var(--accent);
+      }
+
+      .article-kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 4px 12px;
+        border-radius: 999px;
+        background-color: var(--accent-soft);
+        border: 1px solid var(--accent-border);
+        color: var(--accent-hover);
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        margin-bottom: 16px;
+      }
+
+      .article-hero h1 {
+        margin: 0 0 18px;
+        font-size: clamp(1.8rem, 4vw, 2.65rem);
+        line-height: 1.16;
+        letter-spacing: -0.03em;
+        color: #f8fafc;
+      }
+
+      .article-lead {
+        margin: 0 0 22px;
+        font-size: clamp(1rem, 1.55vw, 1.125rem);
+        line-height: 1.65;
+        color: var(--text-soft);
+      }
+
+      .article-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 18px;
+        font-size: 0.86rem;
+        color: var(--text-muted);
+      }
+
+      /* Article Body */
+      .article-body {
+        padding: clamp(36px, 5.5vw, 56px) 0 clamp(56px, 7vw, 84px);
+      }
+
+      .article-body h2 {
+        margin: 44px 0 14px;
+        font-size: clamp(1.32rem, 2.5vw, 1.65rem);
+        line-height: 1.25;
+        letter-spacing: -0.02em;
+        color: #f8fafc;
+        scroll-margin-top: 84px;
+      }
+
+      .article-body h2:first-child {
+        margin-top: 0;
+      }
+
+      .article-body h3 {
+        margin: 26px 0 10px;
+        font-size: 1.08rem;
+        line-height: 1.35;
+        color: #f1f5f9;
+      }
+
+      .article-body p {
+        margin: 0 0 16px;
+        color: var(--text-soft);
+      }
+
+      .article-body ul,
+      .article-body ol {
+        margin: 0 0 20px;
+        padding-left: 22px;
+        color: var(--text-soft);
+      }
+
+      .article-body li {
+        margin-bottom: 10px;
+      }
+
+      .article-body strong {
+        color: #f8fafc;
+      }
+
+      code {
+        font-family:
+          ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.86em;
+        background-color: rgba(15, 118, 110, 0.16);
+        border: 1px solid rgba(20, 184, 166, 0.25);
+        padding: 2px 6px;
+        border-radius: 5px;
+        color: #99f6e4;
+        overflow-wrap: anywhere;
+      }
+
+      /* Callout Box */
+      .callout {
+        margin: 24px 0;
+        padding: clamp(16px, 2.6vw, 22px);
+        background: linear-gradient(
+          135deg,
+          rgba(15, 118, 110, 0.16),
+          rgba(16, 27, 30, 0.9)
+        );
+        border: 1px solid var(--accent-border);
+        border-radius: var(--radius);
+      }
+
+      .callout-title {
+        margin: 0 0 6px;
+        font-size: 0.9rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--accent-hover);
+      }
+
+      .callout p {
+        margin: 0;
+        color: var(--text-soft);
+        font-size: 0.95rem;
+      }
+
+      /* Comparison Table */
+      .table-wrap {
+        margin: 22px 0 28px;
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius);
+        overflow-x: auto;
+        background-color: var(--bg-elevated);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9rem;
+        text-align: left;
+        min-width: 600px;
+      }
+
+      th,
+      td {
+        padding: 13px 15px;
+        border-bottom: 1px solid var(--border);
+        vertical-align: top;
+      }
+
+      tr:last-child td {
+        border-bottom: none;
+      }
+
+      thead th {
+        background-color: rgba(15, 118, 110, 0.15);
+        color: #f8fafc;
+        font-weight: 600;
+        font-size: 0.82rem;
+        letter-spacing: 0.02em;
+      }
+
+      tbody th {
+        color: #f1f5f9;
+        font-weight: 600;
+        background-color: rgba(255, 255, 255, 0.015);
+      }
+
+      td {
+        color: var(--text-muted);
+      }
+
+      td.col-highlight {
+        color: #e2e8f0;
+        background-color: rgba(20, 184, 166, 0.05);
+      }
+
+      .tag-yes {
+        color: #2dd4bf;
+        font-weight: 600;
+      }
+
+      .tag-no {
+        color: #f87171;
+        font-weight: 600;
+      }
+
+      .tag-partial {
+        color: #fbbf24;
+        font-weight: 600;
+      }
+
+      /* Workflow Modes Grid */
+      .mode-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        margin: 22px 0 26px;
+      }
+
+      .mode-card {
+        background-color: var(--bg-card);
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius);
+        padding: 20px;
+      }
+
+      .mode-badge {
+        display: inline-block;
+        padding: 3px 10px;
+        border-radius: 999px;
+        background-color: var(--accent-soft);
+        border: 1px solid var(--accent-border);
+        color: var(--accent-hover);
+        font-size: 0.76rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+
+      .mode-card h3 {
+        margin: 0 0 8px;
+        font-size: 1.02rem;
+      }
+
+      .mode-card p {
+        margin: 0;
+        font-size: 0.92rem;
+        color: var(--text-muted);
+      }
+
+      /* Checklist */
+      .checklist {
+        list-style: none;
+        padding: 0;
+        margin: 20px 0 28px;
+        display: grid;
+        gap: 14px;
+      }
+
+      .checklist li {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+        padding: 16px 18px;
+        background-color: var(--bg-elevated);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        margin: 0;
+      }
+
+      .step-badge {
+        width: 28px;
+        height: 28px;
+        border-radius: 7px;
+        background-color: var(--accent-deep);
+        border: 1px solid var(--accent-border);
+        color: #ffffff;
+        font-weight: 700;
+        font-size: 0.85rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        margin-top: 2px;
+      }
+
+      .checklist h3 {
+        margin: 0 0 4px;
+        font-size: 0.98rem;
+      }
+
+      .checklist p {
+        margin: 0;
+        font-size: 0.92rem;
+        color: var(--text-muted);
+      }
+
+      /* FAQ */
+      .faq-list {
+        display: grid;
+        gap: 12px;
+        margin: 20px 0 36px;
+      }
+
+      details.faq-item {
+        background-color: var(--bg-elevated);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+      }
+
+      details.faq-item[open] {
+        border-color: var(--accent-border);
+      }
+
+      details.faq-item summary {
+        list-style: none;
+        cursor: pointer;
+        min-height: 52px;
+        padding: 16px 20px;
+        font-weight: 600;
+        font-size: 0.98rem;
+        color: #f8fafc;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      details.faq-item summary::-webkit-details-marker {
+        display: none;
+      }
+
+      details.faq-item summary::after {
+        content: "+";
+        font-size: 1.25rem;
+        color: var(--accent);
+        line-height: 1;
+        flex-shrink: 0;
+      }
+
+      details.faq-item[open] summary::after {
+        content: "\2212";
+      }
+
+      .faq-answer {
+        padding: 0 20px 18px;
+        border-top: 1px solid var(--border);
+        font-size: 0.9375rem;
+        color: var(--text-muted);
+      }
+
+      .faq-answer p {
+        margin: 12px 0 0;
+        color: var(--text-muted);
+      }
+
+      /* Bottom CTA */
+      .guide-cta {
+        margin-top: 44px;
+        padding: clamp(22px, 3.8vw, 32px);
+        border-radius: 12px;
+        background:
+          radial-gradient(
+            420px 180px at 90% 10%,
+            rgba(20, 184, 166, 0.16),
+            transparent 70%
+          ),
+          var(--bg-card);
+        border: 1px solid var(--accent-border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+
+      .guide-cta h2 {
+        margin: 0 0 6px;
+        font-size: 1.22rem;
+      }
+
+      .guide-cta p {
+        margin: 0;
+        font-size: 0.9375rem;
+        color: var(--text-muted);
+        max-width: 460px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 46px;
+        padding: 11px 20px;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 0.9375rem;
+        border: 1px solid transparent;
+        text-align: center;
+        text-decoration: none !important;
+        transition:
+          background-color 0.15s ease,
+          border-color 0.15s ease,
+          color 0.15s ease;
+      }
+
+      .btn-primary {
+        background-color: var(--accent);
+        color: #05201e;
+      }
+
+      .btn-primary:hover {
+        background-color: var(--accent-hover);
+        color: #05201e;
+      }
+
+      /* Footer */
+      .site-footer {
+        background-color: #080e10;
+        border-top: 1px solid var(--border);
+        padding: clamp(36px, 5vw, 52px) 0 max(32px, env(safe-area-inset-bottom));
+        font-size: 0.875rem;
+        color: var(--text-muted);
+      }
+
+      .footer-grid {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 32px;
+        flex-wrap: wrap;
+        padding-bottom: 28px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .footer-brand p {
+        margin: 10px 0 0;
+        max-width: 340px;
+        color: var(--text-muted);
+      }
+
+      .footer-nav {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, auto));
+        gap: 28px 48px;
+      }
+
+      .footer-col h4 {
+        margin: 0 0 12px;
+        font-size: 0.8125rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--text);
+      }
+
+      .footer-col ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 4px;
+      }
+
+      .footer-col a {
+        display: inline-block;
+        padding: 4px 0;
+        color: var(--text-muted);
+      }
+
+      .footer-col a:hover {
+        color: var(--accent);
+        text-decoration: none;
+      }
+
+      .footer-bottom {
+        padding-top: 22px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px 20px;
+        flex-wrap: wrap;
+        color: var(--text-muted);
+        font-size: 0.8125rem;
+      }
+
+      @media (max-width: 768px) {
+        .nav-toggle-btn {
+          display: inline-flex;
+        }
+
+        .nav-links {
+          display: none;
+          position: absolute;
+          top: 100%;
+          left: calc(
+            -1 * max(clamp(16px, 4vw, 28px), env(safe-area-inset-left))
+          );
+          right: calc(
+            -1 * max(clamp(16px, 4vw, 28px), env(safe-area-inset-right))
+          );
+          background: #0d1619;
+          border-top: 1px solid var(--border);
+          border-bottom: 1px solid var(--border);
+          box-shadow: 0 16px 32px rgba(0, 0, 0, 0.45);
+          flex-direction: column;
+          align-items: stretch;
+          gap: 4px;
+          padding: 12px max(clamp(16px, 4vw, 28px), env(safe-area-inset-left))
+            18px;
+        }
+
+        .nav-toggle:checked ~ .nav-links {
+          display: flex;
+        }
+
+        .nav-links a {
+          display: flex;
+          align-items: center;
+          min-height: 44px;
+          padding: 8px 4px;
+          font-size: 1rem;
+        }
+
+        .nav-cta {
+          margin-top: 8px;
+          min-height: 46px;
+          width: 100%;
+          justify-content: center;
+        }
+
+        .mode-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .footer-nav {
+          width: 100%;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 24px 28px;
+        }
+      }
+
+      @media (max-width: 540px) {
+        .checklist li {
+          flex-direction: column;
+          gap: 10px;
+        }
+
+        .guide-cta .btn {
+          width: 100%;
+        }
+
+        .footer-nav {
+          grid-template-columns: 1fr;
+          gap: 22px;
+        }
+
+        .footer-bottom {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/">
+          <svg
+            class="brand-mark"
+            viewBox="0 0 32 32"
+            fill="none"
+            aria-hidden="true"
+          >
+            <rect width="32" height="32" rx="7" fill="#0f766e" />
+            <path
+              d="M9 11h14M9 16h10M9 21h14"
+              stroke="#ffffff"
+              stroke-width="2.5"
+              stroke-linecap="round"
+            />
+            <circle cx="22" cy="16" r="2.2" fill="#99f6e4" />
+          </svg>
+          <span>CadenceB2B</span>
+        </a>
+
+        <input
+          type="checkbox"
+          id="nav-toggle"
+          class="nav-toggle"
+          aria-label="Toggle navigation menu"
+        />
+        <label
+          for="nav-toggle"
+          class="nav-toggle-btn"
+          aria-controls="primary-nav"
+          aria-label="Open menu"
+        >
+          <svg
+            class="icon-open"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg
+            class="icon-close"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M6 6l12 12M18 6l-12 12" />
+          </svg>
+        </label>
+
+        <nav class="nav-links" id="primary-nav" aria-label="Main navigation">
+          <a href="/#features">Features</a>
+          <a href="/#pricing">Pricing</a>
+          <a
+            href="/guides/shopify-b2b-recurring-orders-net-terms/"
+            aria-current="page"
+            >Guides</a
+          >
+          <a href="/support">Support</a>
+          <a href="/privacy">Privacy</a>
+          <a
+            class="nav-cta"
+            href="https://apps.shopify.com/cadenceb2b"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Install on Shopify</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <section class="article-hero">
+      <div class="reading-container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span aria-hidden="true">/</span>
+          <span>Guides</span>
+          <span aria-hidden="true">/</span>
+          <span>Shopify Plus B2B Recurring Orders</span>
+        </nav>
+        <div class="article-kicker">Shopify Plus B2B Operations Guide</div>
+        <h1>
+          How to Set Up Recurring B2B Orders on Shopify Plus (Without Breaking
+          Net Terms)
+        </h1>
+        <p class="article-lead">
+          Why B2C subscription apps fail wholesale accounts on Shopify Plus —
+          and how to automate standing orders using native B2B Draft Orders,
+          Company Locations, Catalog pricing, Shopify Checkout invoices, and
+          Overdue Invoice Hold.
+        </p>
+        <div class="article-meta">
+          <span>Published December 10, 2026</span>
+          <span>&middot;</span>
+          <span>6 min technical read</span>
+          <span>&middot;</span>
+          <span>For Shopify Plus B2B Operators</span>
+        </div>
+      </div>
+    </section>
+
+    <main class="article-body">
+      <article class="reading-container">
+        <h2 id="shopify-plus-b2b-gap">1. The Shopify Plus B2B Gap</h2>
+        <p>
+          Shopify Plus provides strong native primitives for wholesale commerce:
+          <code>Company</code>, <code>CompanyLocation</code>,
+          <code>CompanyContact</code>, contract-specific B2B
+          <code>Catalog</code> price lists, and deferred
+          <code>PaymentTerms</code> (Net 15, Net 30, Net 60). Yet one everyday
+          wholesale requirement is missing out of the box:
+          <strong>recurring standing orders</strong>.
+        </p>
+        <p>
+          Most operations teams first try to solve replenishment by installing a
+          Shopify subscription app built on the
+          <strong>Shopify Subscriptions API</strong> and
+          <strong>Selling Plans</strong>. That architecture breaks immediately
+          for serious B2B accounts for three structural reasons:
+        </p>
+        <ul>
+          <li>
+            <strong>Vaulted consumer cards, not Net Terms:</strong> Selling
+            Plans rely on a vaulted card or Shop Pay token stored via
+            <code>CustomerPaymentMethod</code> during a D2C checkout. They do
+            not create Net 15/30/60 invoices or honor company credit terms.
+          </li>
+          <li>
+            <strong>No native <code>CompanyLocation</code> context:</strong>
+            Subscription contracts bind to an individual customer profile rather
+            than a multi-location B2B Company structure with distinct ship-to
+            warehouses, tax exemptions, and location-level billing contacts.
+          </li>
+          <li>
+            <strong>Broken B2B Catalog pricing:</strong> Selling Plan
+            discounts override or clash with company-assigned B2B Catalog price
+            lists, volume breaks, and quantity rules (minimums, maximums, and
+            case-pack increments).
+          </li>
+        </ul>
+        <p>
+          As a result, wholesale managers end up reverting to calendar reminders
+          and manually duplicating Draft Orders every Monday morning — a fragile
+          workflow that creates missed replenishment dates, wrong contract
+          prices, and unmonitored credit risk.
+        </p>
+
+        <h2 id="comparison-table">
+          2. Comparison: B2C Subscriptions vs. Manual Drafts vs. Automated B2B
+          Standing Orders
+        </h2>
+        <p>
+          When evaluating how to run recurring wholesale replenishment on
+          Shopify Plus, compare the three operational patterns across B2B
+          requirements:
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th>B2C Subscription Apps</th>
+                <th>Manual Draft Orders</th>
+                <th>Automated B2B Standing Orders (Draft Orders + Checkout)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>Native B2B Catalog Pricing</th>
+                <td><span class="tag-no">No</span> (Selling Plan discounts)</td>
+                <td><span class="tag-yes">Yes</span> (manual entry)</td>
+                <td class="col-highlight">
+                  <span class="tag-yes">Yes</span> (resolved per Company
+                  Location)
+                </td>
+              </tr>
+              <tr>
+                <th>Net 15 / 30 / 60 Payment Terms</th>
+                <td><span class="tag-no">No</span> (requires vaulted card)</td>
+                <td><span class="tag-yes">Yes</span> (manual selection)</td>
+                <td class="col-highlight">
+                  <span class="tag-yes">Yes</span> (native location Payment
+                  Terms)
+                </td>
+              </tr>
+              <tr>
+                <th>Official Shopify Checkout Flow</th>
+                <td><span class="tag-partial">D2C only</span></td>
+                <td><span class="tag-yes">Yes</span></td>
+                <td class="col-highlight">
+                  <span class="tag-yes">Yes</span> (official Checkout invoice
+                  link)
+                </td>
+              </tr>
+              <tr>
+                <th>Multi-Location &amp; Contact Binding</th>
+                <td><span class="tag-no">No</span> (individual customer)</td>
+                <td><span class="tag-yes">Yes</span> (error-prone)</td>
+                <td class="col-highlight">
+                  <span class="tag-yes">Yes</span> (<code>Company</code> +
+                  <code>CompanyLocation</code> + <code>CompanyContact</code>)
+                </td>
+              </tr>
+              <tr>
+                <th>Overdue Invoice Protection</th>
+                <td><span class="tag-no">None</span></td>
+                <td><span class="tag-partial">Manual AR check</span></td>
+                <td class="col-highlight">
+                  <span class="tag-yes">Automatic Overdue Hold</span> before
+                  each run
+                </td>
+              </tr>
+              <tr>
+                <th>Weekly Ops Overhead</th>
+                <td>High (workarounds &amp; billing fixes)</td>
+                <td>High (repetitive manual duplication)</td>
+                <td class="col-highlight">
+                  Low (scheduled runs + audit log + email alerts)
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="compliant-workflow">
+          3. The Compliant Workflow (Shopify Checkout + Net Terms)
+        </h2>
+        <p>
+          To automate recurring B2B orders cleanly without violating Shopify
+          Checkout rules or bypassing native accounting, the architecture must
+          stay 100% inside Shopify's native B2B Draft Order model.
+        </p>
+        <p>
+          On each scheduled date, the automation creates a Shopify Draft Order
+          using a B2B <code>purchasingEntity</code> linked directly to the
+          target <code>Company</code>, <code>CompanyLocation</code>, and
+          <code>CompanyContact</code>. Because Shopify recognizes the
+          location context on creation, it automatically resolves the assigned
+          B2B Catalog unit prices, tax-exempt flags, shipping address, and Net
+          Terms template (such as Net 15, Net 30, or Net 60).
+        </p>
+        <p>
+          From there, operations teams choose between two execution modes
+          depending on the buyer relationship:
+        </p>
+
+        <div class="mode-grid">
+          <div class="mode-card">
+            <span class="mode-badge">Mode 1</span>
+            <h3>Send Invoice (Shopify Checkout)</h3>
+            <p>
+              Creates the B2B Draft Order with native Catalog pricing and Net
+              Terms, then automatically sends the official
+              <strong>Shopify Checkout</strong> invoice email to the assigned
+              <code>CompanyContact</code>. The buyer clicks the link, reviews
+              line items, and confirms the order on their Net Terms directly in
+              Shopify Checkout.
+            </p>
+          </div>
+          <div class="mode-card">
+            <span class="mode-badge">Mode 2</span>
+            <h3>Draft Only (Admin Review)</h3>
+            <p>
+              Creates the exact same B2B Draft Order with Catalog pricing and
+              Net Terms, but stages it inside Shopify Admin without emailing the
+              buyer. Ideal for accounts requiring freight quotes, custom pallet
+              adjustments, or account manager sign-off before sending the
+              invoice.
+            </p>
+          </div>
+        </div>
+
+        <div class="callout">
+          <p class="callout-title">Why Shopify Checkout Compliance Matters</p>
+          <p>
+            Routing buyer confirmation through the official Shopify Checkout
+            invoice link preserves native order attribution, accurate tax
+            calculation, PO number capture, and native Shopify Net Terms due
+            date tracking — while staying fully aligned with Shopify App Store
+            checkout policies.
+          </p>
+        </div>
+
+        <h2 id="overdue-invoice-hold">
+          4. Protecting Wholesale Cash Flow with Overdue Invoice Hold
+        </h2>
+        <p>
+          Blind order automation creates a dangerous wholesale failure mode:
+          <strong>shipping fresh inventory to delinquent accounts</strong>. If
+          a distributor is 20 days past due on a Net 30 invoice, an unguarded
+          recurring job will cheerfully keep generating new replenishment orders
+          and inflating bad debt.
+        </p>
+        <p>
+          <strong>Overdue Invoice Hold</strong> closes this gap directly inside
+          the execution pipeline:
+        </p>
+        <ol>
+          <li>
+            <strong>Pre-run AR check per Company Location:</strong> Immediately
+            before creating a scheduled Draft Order, CadenceB2B queries Shopify
+            for open orders attached to that <code>CompanyLocation</code> whose
+            Net Terms due date has passed with an unpaid balance.
+          </li>
+          <li>
+            <strong>Automatic schedule pause:</strong> If one or more overdue
+            invoices exist, the run is aborted cleanly. No Draft Order is
+            created and no invoice link is sent.
+          </li>
+          <li>
+            <strong>Audit log &amp; operations alert:</strong> The hold event
+            (including the overdue status context) is written to a timestamped
+            audit log and an alert email is sent to your operations or finance
+            team.
+          </li>
+          <li>
+            <strong>Clean recovery once paid:</strong> As soon as the buyer
+            clears the overdue invoice in Shopify, your team can resume the
+            schedule or trigger an immediate run without rebuilding the standing
+            order.
+          </li>
+        </ol>
+
+        <h2 id="setup-checklist">5. Step-by-Step Setup Checklist</h2>
+        <p>
+          Follow these 5 steps to launch your first Net Terms–safe recurring B2B
+          schedule on Shopify Plus:
+        </p>
+
+        <ol class="checklist">
+          <li>
+            <span class="step-badge">1</span>
+            <div>
+              <h3>Verify the Company Contact on the Location</h3>
+              <p>
+                Open the target B2B Company in Shopify Admin and confirm that at
+                least one <code>CompanyContact</code> with a valid email address
+                is assigned to the <code>CompanyLocation</code>. Shopify
+                requires a valid contact to bind the Draft Order and deliver
+                Checkout invoice emails.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="step-badge">2</span>
+            <div>
+              <h3>Assign B2B Catalog &amp; Payment Terms to the Location</h3>
+              <p>
+                Verify that the Company Location has the right wholesale
+                <code>Catalog</code> attached and the agreed
+                <code>PaymentTerms</code> (e.g., Net 15, Net 30, or Net 60)
+                configured at the location level so pricing and due dates apply
+                natively.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="step-badge">3</span>
+            <div>
+              <h3>Define Frequency, Line Items &amp; Execution Mode</h3>
+              <p>
+                Create the recurring schedule with the replenishment SKUs,
+                quantities, cadence (weekly, bi-weekly, monthly, or custom
+                interval), and execution mode: <strong>Send Invoice</strong> or
+                <strong>Draft Only</strong>.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="step-badge">4</span>
+            <div>
+              <h3>Enable Overdue Invoice Hold &amp; Alert Recipients</h3>
+              <p>
+                Turn on <strong>Overdue Invoice Hold</strong> on the schedule
+                and configure your operations or accounts-receivable email
+                address so your team receives immediate notice if a run pauses
+                due to unpaid Net Terms invoices.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="step-badge">5</span>
+            <div>
+              <h3>Validate Immediately with <code>Run Now</code></h3>
+              <p>
+                Instead of waiting for next month's cron window, click
+                <code>Run Now</code> to test the configuration end-to-end.
+                Confirm the generated Draft Order in Shopify Admin shows the
+                correct B2B Catalog unit prices, Net Terms, and Shopify Checkout
+                invoice link, and verify the entry in your execution audit log.
+              </p>
+            </div>
+          </li>
+        </ol>
+
+        <h2 id="technical-faq">6. Technical FAQ</h2>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>
+              Does this recurring B2B workflow support native Shopify Net 15,
+              Net 30, and Net 60 Payment Terms?
+            </summary>
+            <div class="faq-answer">
+              <p>
+                Yes. Because each scheduled run generates a native Shopify B2B
+                Draft Order bound to a <code>CompanyLocation</code>, Shopify
+                automatically inherits the Payment Terms assigned to that
+                location (such as Net 15, Net 30, or Net 60). When the buyer
+                completes the official Shopify Checkout invoice, Shopify
+                calculates and tracks the invoice due date natively.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              Is automating B2B Draft Orders and invoice links compliant with
+              Shopify Checkout requirements?
+            </summary>
+            <div class="faq-answer">
+              <p>
+                Yes. CadenceB2B uses two compliant execution modes:
+                <strong>Send Invoice</strong> creates the B2B Draft Order and
+                automatically delivers Shopify's official Checkout invoice link
+                to the assigned <code>CompanyContact</code>, while
+                <strong>Draft Only</strong> stages the Draft Order inside
+                Shopify Admin for manual review. Buyers always confirm orders
+                and payment terms through Shopify's official Checkout.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              How are B2B Catalog prices and quantity rules handled when
+              wholesale pricing changes?
+            </summary>
+            <div class="faq-answer">
+              <p>
+                Prices are resolved dynamically against the Shopify B2B
+                <code>Catalog</code> assigned to the
+                <code>CompanyLocation</code> at the time the Draft Order is
+                created. If you update contract prices, tier discounts, or
+                quantity rules in Shopify B2B Catalogs, the next scheduled Draft
+                Order automatically reflects the updated pricing without editing
+                individual schedules.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              What happens if a Company Location has an overdue Net Terms
+              invoice when a recurring schedule is due?
+            </summary>
+            <div class="faq-answer">
+              <p>
+                When <strong>Overdue Invoice Hold</strong> is enabled,
+                CadenceB2B checks Shopify for unpaid orders past their Net Terms
+                due date on that specific <code>CompanyLocation</code> before
+                creating the next Draft Order. If an overdue balance exists, the
+                schedule is automatically paused, no invoice or draft is
+                generated, the decision is recorded in the audit log, and an
+                alert email is sent to your operations team until the balance is
+                settled.
+              </p>
+            </div>
+          </details>
+        </div>
+
+        <aside class="guide-cta" aria-label="Try CadenceB2B on Shopify">
+          <div>
+            <h2>Test automated B2B standing orders on your store</h2>
+            <p>
+              CadenceB2B is available on the Shopify App Store with a
+              <strong>Free plan (1 active schedule free)</strong> via Shopify
+              Managed Pricing — including Send Invoice, Draft Only, and Overdue
+              Invoice Hold.
+            </p>
+          </div>
+          <a
+            class="btn btn-primary"
+            href="https://apps.shopify.com/cadenceb2b"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Install Free on Shopify</a
+          >
+        </aside>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="/">
+              <svg
+                class="brand-mark"
+                viewBox="0 0 32 32"
+                fill="none"
+                aria-hidden="true"
+              >
+                <rect width="32" height="32" rx="7" fill="#0f766e" />
+                <path
+                  d="M9 11h14M9 16h10M9 21h14"
+                  stroke="#ffffff"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                />
+                <circle cx="22" cy="16" r="2.2" fill="#99f6e4" />
+              </svg>
+              <span>CadenceB2B</span>
+            </a>
+            <p>
+              Native B2B recurring order automation and automatic overdue
+              invoice protection for Shopify merchants.
+            </p>
+          </div>
+          <div class="footer-nav">
+            <div class="footer-col">
+              <h4>Product</h4>
+              <ul>
+                <li><a href="/#features">Features</a></li>
+                <li><a href="/#pricing">Pricing</a></li>
+                <li>
+                  <a href="/guides/shopify-b2b-recurring-orders-net-terms/"
+                    >B2B Recurring Orders Guide</a
+                  >
+                </li>
+                <li><a href="/support">Support &amp; FAQ</a></li>
+              </ul>
+            </div>
+            <div class="footer-col">
+              <h4>Legal</h4>
+              <ul>
+                <li><a href="/privacy">Privacy Policy</a></li>
+                <li><a href="/terms">Terms of Service</a></li>
+              </ul>
+            </div>
+            <div class="footer-col">
+              <h4>Contact</h4>
+              <ul>
+                <li>
+                  <a href="mailto:support@cadenceb2b.app"
+                    >support@cadenceb2b.app</a
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>&copy; 2026 CadenceB2B. All rights reserved.</span>
+          <span
+            >CadenceB2B is an independent Shopify app and is not affiliated with
+            Shopify Inc.</span
+          >
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var toggle = document.getElementById("nav-toggle");
+        var nav = document.getElementById("primary-nav");
+        if (!toggle || !nav) return;
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) toggle.checked = false;
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape") toggle.checked = false;
+        });
+      })();
+    </script>
+  </body>
+</html>
